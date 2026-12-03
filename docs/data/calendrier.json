@@ -1,5 +1,5 @@
 {
- "maj": "2026-09-28T07:17:52Z",
+ "maj": "2026-12-03T08:50:49Z",
  "modules": {
   "SM301P": {
    "titre": "Probabilités",
@@ -8,6 +8,18 @@
   "SM302P": {
    "titre": "Fonctions de plusieurs variables",
    "page": "maths/fonctions-plusieurs-variables/"
+  },
+  "SM401P": {
+   "titre": "Modélisation mathématique",
+   "page": "maths/modelisation-mathematique/"
+  },
+  "SM402P": {
+   "titre": "Automates finis et expressions rationnelles",
+   "page": "maths/automates-finis/"
+  },
+  "SM403P": {
+   "titre": "Analyse de données",
+   "page": "maths/analyse-de-donnees/"
   },
   "SP301P": {
    "titre": "Champs électromagnétiques",
@@ -21,6 +33,18 @@
    "titre": "Systèmes numériques",
    "page": "physique-elec/systemes-numeriques/"
   },
+  "SP401P": {
+   "titre": "Propagation électromagnétique",
+   "page": "physique-elec/propagation-em/"
+  },
+  "SP402P": {
+   "titre": "Thermodynamique",
+   "page": "physique-elec/thermodynamique/"
+  },
+  "TE403P": {
+   "titre": "Canaux de transmission",
+   "page": "physique-elec/canaux-de-transmission/"
+  },
   "TI301P": {
    "titre": "Structures de données et programmation 2",
    "page": "informatique/sdd-prog2/"
@@ -32,6 +56,18 @@
   "TI307P": {
    "titre": "Introduction à Linux",
    "page": "informatique/linux/"
+  },
+  "TI402P": {
+   "titre": "Programmation Web 1",
+   "page": "informatique/programmation-web-1/"
+  },
+  "TI403P": {
+   "titre": "Java 1",
+   "page": "informatique/java-1/"
+  },
+  "TI404P": {
+   "titre": "Bases de données 1",
+   "page": "informatique/bdd-1/"
   }
  },
  "seances": [
@@ -705,32 +741,18 @@
    "fin": "2026-11-24T14:50:00Z"
   },
   {
-   "module": "SP301P",
-   "titre": "Champs électromagnétiques",
-   "type": "CTD",
-   "debut": "2026-11-25T12:50:00Z",
-   "fin": "2026-11-25T14:50:00Z"
-  },
-  {
-   "module": "SM302P",
-   "titre": "Fonctions de plusieurs variables",
-   "type": "CTD",
-   "debut": "2026-11-25T15:00:00Z",
-   "fin": "2026-11-25T17:00:00Z"
-  },
-  {
    "module": "TI305P",
    "titre": "Réseaux 1",
    "type": "CTP",
-   "debut": "2026-11-26T12:50:00Z",
-   "fin": "2026-11-26T14:50:00Z"
+   "debut": "2026-11-26T09:20:00Z",
+   "fin": "2026-11-26T11:20:00Z"
   },
   {
    "module": "SM302P",
    "titre": "Fonctions de plusieurs variables",
    "type": "CTD",
-   "debut": "2026-11-27T07:00:00Z",
-   "fin": "2026-11-27T09:00:00Z"
+   "debut": "2026-11-27T09:20:00Z",
+   "fin": "2026-11-27T11:20:00Z"
   },
   {
    "module": "TI305P",
@@ -810,11 +832,18 @@
    "fin": "2026-12-04T18:10:00Z"
   },
   {
+   "module": "FH301",
+   "titre": "Démocratie et Autorité - Dissertation et interview politique",
+   "type": "DE",
+   "debut": "2026-12-05T07:00:00Z",
+   "fin": "2026-12-05T08:50:00Z"
+  },
+  {
    "module": "TI305P",
    "titre": "Réseaux 1",
    "type": "CE",
-   "debut": "2026-12-05T16:10:00Z",
-   "fin": "2026-12-05T17:05:00Z"
+   "debut": "2026-12-05T09:20:00Z",
+   "fin": "2026-12-05T10:15:00Z"
   },
   {
    "module": "SP301P",
@@ -834,8 +863,8 @@
    "module": "TI305P",
    "titre": "Réseaux 1",
    "type": "CTP",
-   "debut": "2026-12-08T09:20:00Z",
-   "fin": "2026-12-08T11:20:00Z"
+   "debut": "2026-12-08T07:00:00Z",
+   "fin": "2026-12-08T11:00:00Z"
   },
   {
    "module": "SM301P",
@@ -848,8 +877,8 @@
    "module": "SM302P",
    "titre": "Fonctions de plusieurs variables",
    "type": "CTD",
-   "debut": "2026-12-09T14:00:00Z",
-   "fin": "2026-12-09T17:00:00Z"
+   "debut": "2026-12-09T12:50:00Z",
+   "fin": "2026-12-09T15:50:00Z"
   },
   {
    "module": "SM301P",
@@ -866,18 +895,25 @@
    "fin": "2026-12-11T09:00:00Z"
   },
   {
-   "module": "TI305P",
-   "titre": "Réseaux 1",
-   "type": "CTP",
-   "debut": "2026-12-11T12:50:00Z",
-   "fin": "2026-12-11T14:50:00Z"
-  },
-  {
    "module": "TI301P",
    "titre": "Structures de données et programmation 2",
    "type": "DE",
-   "debut": "2026-12-12T11:30:00Z",
-   "fin": "2026-12-12T13:20:00Z"
+   "debut": "2026-12-12T07:00:00Z",
+   "fin": "2026-12-12T08:50:00Z"
+  },
+  {
+   "module": "FL301",
+   "titre": "English 3 - Scientific and Technical English",
+   "type": "DE",
+   "debut": "2026-12-12T09:20:00Z",
+   "fin": "2026-12-12T11:10:00Z"
+  },
+  {
+   "module": "TE302P",
+   "titre": "Systèmes numériques",
+   "type": "DE",
+   "debut": "2026-12-14T09:20:00Z",
+   "fin": "2026-12-14T11:10:00Z"
   },
   {
    "module": "TI305P",
@@ -908,6 +944,13 @@
    "fin": "2026-12-17T14:40:00Z"
   },
   {
+   "module": "FHS301",
+   "titre": "L'anthropocène",
+   "type": "DE",
+   "debut": "2026-12-17T15:10:00Z",
+   "fin": "2026-12-17T16:05:00Z"
+  },
+  {
    "module": "SM302P",
    "titre": "Fonctions de plusieurs variables",
    "type": "DE",
@@ -927,6 +970,251 @@
    "type": "DE",
    "debut": "2026-12-18T12:50:00Z",
    "fin": "2026-12-18T14:40:00Z"
+  },
+  {
+   "module": "SP402P",
+   "titre": "Thermodynamique",
+   "type": "CTD",
+   "debut": "2027-02-01T07:00:00Z",
+   "fin": "2027-02-01T09:00:00Z"
+  },
+  {
+   "module": "SP401P",
+   "titre": "Propagation électromagnétique",
+   "type": "CTD",
+   "debut": "2027-02-01T09:20:00Z",
+   "fin": "2027-02-01T12:20:00Z"
+  },
+  {
+   "module": "SP402P",
+   "titre": "Thermodynamique",
+   "type": "CTD",
+   "debut": "2027-02-02T07:00:00Z",
+   "fin": "2027-02-02T09:00:00Z"
+  },
+  {
+   "module": "SM402P",
+   "titre": "Automates finis et expressions rationnelles",
+   "type": "CTD",
+   "debut": "2027-02-02T09:20:00Z",
+   "fin": "2027-02-02T12:20:00Z"
+  },
+  {
+   "module": "SP401P",
+   "titre": "Propagation électromagnétique",
+   "type": "CTD",
+   "debut": "2027-02-03T08:10:00Z",
+   "fin": "2027-02-03T11:10:00Z"
+  },
+  {
+   "module": "SM403P",
+   "titre": "Analyse de données",
+   "type": "CTD",
+   "debut": "2027-02-03T12:50:00Z",
+   "fin": "2027-02-03T15:50:00Z"
+  },
+  {
+   "module": "TI404P",
+   "titre": "Bases de données 1",
+   "type": "CTD",
+   "debut": "2027-02-04T09:20:00Z",
+   "fin": "2027-02-04T11:20:00Z"
+  },
+  {
+   "module": "SM402P",
+   "titre": "Automates finis et expressions rationnelles",
+   "type": "CTD",
+   "debut": "2027-02-04T12:50:00Z",
+   "fin": "2027-02-04T15:50:00Z"
+  },
+  {
+   "module": "SP401P",
+   "titre": "Propagation électromagnétique",
+   "type": "CTD",
+   "debut": "2027-02-08T07:00:00Z",
+   "fin": "2027-02-08T10:00:00Z"
+  },
+  {
+   "module": "SM402P",
+   "titre": "Automates finis et expressions rationnelles",
+   "type": "CTD",
+   "debut": "2027-02-08T11:40:00Z",
+   "fin": "2027-02-08T14:40:00Z"
+  },
+  {
+   "module": "SP402P",
+   "titre": "Thermodynamique",
+   "type": "CTD",
+   "debut": "2027-02-09T07:00:00Z",
+   "fin": "2027-02-09T10:00:00Z"
+  },
+  {
+   "module": "SM401P",
+   "titre": "Modélisation mathématique",
+   "type": "CTP",
+   "debut": "2027-02-09T10:30:00Z",
+   "fin": "2027-02-09T12:30:00Z"
+  },
+  {
+   "module": "SM403P",
+   "titre": "Analyse de données",
+   "type": "CTD",
+   "debut": "2027-02-10T12:50:00Z",
+   "fin": "2027-02-10T15:50:00Z"
+  },
+  {
+   "module": "SM401P",
+   "titre": "Modélisation mathématique",
+   "type": "CTP",
+   "debut": "2027-02-11T07:00:00Z",
+   "fin": "2027-02-11T09:00:00Z"
+  },
+  {
+   "module": "TI404P",
+   "titre": "Bases de données 1",
+   "type": "CTD",
+   "debut": "2027-02-11T09:20:00Z",
+   "fin": "2027-02-11T11:20:00Z"
+  },
+  {
+   "module": "SM402P",
+   "titre": "Automates finis et expressions rationnelles",
+   "type": "CTD",
+   "debut": "2027-02-11T12:50:00Z",
+   "fin": "2027-02-11T15:50:00Z"
+  },
+  {
+   "module": "SP401P",
+   "titre": "Propagation électromagnétique",
+   "type": "CTD",
+   "debut": "2027-02-12T15:10:00Z",
+   "fin": "2027-02-12T18:10:00Z"
+  },
+  {
+   "module": "SP402P",
+   "titre": "Thermodynamique",
+   "type": "CTD",
+   "debut": "2027-02-15T07:00:00Z",
+   "fin": "2027-02-15T09:00:00Z"
+  },
+  {
+   "module": "SP401P",
+   "titre": "Propagation électromagnétique",
+   "type": "CTD",
+   "debut": "2027-02-15T09:20:00Z",
+   "fin": "2027-02-15T12:20:00Z"
+  },
+  {
+   "module": "SP402P",
+   "titre": "Thermodynamique",
+   "type": "CTD",
+   "debut": "2027-02-16T07:00:00Z",
+   "fin": "2027-02-16T09:00:00Z"
+  },
+  {
+   "module": "SM402P",
+   "titre": "Automates finis et expressions rationnelles",
+   "type": "CTD",
+   "debut": "2027-02-16T09:20:00Z",
+   "fin": "2027-02-16T12:20:00Z"
+  },
+  {
+   "module": "SM403P",
+   "titre": "Analyse de données",
+   "type": "CTD",
+   "debut": "2027-02-17T12:50:00Z",
+   "fin": "2027-02-17T15:50:00Z"
+  },
+  {
+   "module": "SM401P",
+   "titre": "Modélisation mathématique",
+   "type": "CTP",
+   "debut": "2027-02-18T07:00:00Z",
+   "fin": "2027-02-18T09:00:00Z"
+  },
+  {
+   "module": "TI404P",
+   "titre": "Bases de données 1",
+   "type": "CTD",
+   "debut": "2027-02-18T09:20:00Z",
+   "fin": "2027-02-18T12:20:00Z"
+  },
+  {
+   "module": "SM402P",
+   "titre": "Automates finis et expressions rationnelles",
+   "type": "CTD",
+   "debut": "2027-02-18T14:00:00Z",
+   "fin": "2027-02-18T17:00:00Z"
+  },
+  {
+   "module": "SM401P",
+   "titre": "Modélisation mathématique",
+   "type": "CTP",
+   "debut": "2027-02-19T12:50:00Z",
+   "fin": "2027-02-19T14:50:00Z"
+  },
+  {
+   "module": "SP401P",
+   "titre": "Propagation électromagnétique",
+   "type": "CTD",
+   "debut": "2027-02-19T15:10:00Z",
+   "fin": "2027-02-19T18:10:00Z"
+  },
+  {
+   "module": "SP401P",
+   "titre": "Propagation électromagnétique",
+   "type": "CTD",
+   "debut": "2027-02-22T08:10:00Z",
+   "fin": "2027-02-22T11:10:00Z"
+  },
+  {
+   "module": "SM402P",
+   "titre": "Automates finis et expressions rationnelles",
+   "type": "CTD",
+   "debut": "2027-02-22T12:50:00Z",
+   "fin": "2027-02-22T14:50:00Z"
+  },
+  {
+   "module": "SP402P",
+   "titre": "Thermodynamique",
+   "type": "CTD",
+   "debut": "2027-02-23T07:00:00Z",
+   "fin": "2027-02-23T10:00:00Z"
+  },
+  {
+   "module": "TI404P",
+   "titre": "Bases de données 1",
+   "type": "CTD",
+   "debut": "2027-02-23T11:40:00Z",
+   "fin": "2027-02-23T14:40:00Z"
+  },
+  {
+   "module": "SM403P",
+   "titre": "Analyse de données",
+   "type": "CTD",
+   "debut": "2027-02-24T12:50:00Z",
+   "fin": "2027-02-24T15:50:00Z"
+  },
+  {
+   "module": "SM401P",
+   "titre": "Modélisation mathématique",
+   "type": "CTP",
+   "debut": "2027-02-25T09:20:00Z",
+   "fin": "2027-02-25T12:20:00Z"
+  },
+  {
+   "module": "SM402P",
+   "titre": "Automates finis et expressions rationnelles",
+   "type": "CTD",
+   "debut": "2027-02-25T14:00:00Z",
+   "fin": "2027-02-25T18:00:00Z"
+  },
+  {
+   "module": "SP401P",
+   "titre": "Propagation électromagnétique",
+   "type": "CTD",
+   "debut": "2027-02-26T15:10:00Z",
+   "fin": "2027-02-26T18:10:00Z"
   }
  ]
 }
