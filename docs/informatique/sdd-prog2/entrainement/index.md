@@ -20,4 +20,4 @@ Exercices tirés au hasard et corrigés immédiatement. Quatre modes :
 !!! tip "Format DE"
     Au DE 2024 : un calcul de hauteur, des BF à reporter, une double rotation à
     nommer et dessiner, un arbre à reconnaître comme ABR / AVL. Voir
-    l'[annale corrigée](../td/annale-de-2024.md#partie-3-arbres).
+    l'[annale corrigée](../annales/annale-de-2024.md#partie-3-arbres).

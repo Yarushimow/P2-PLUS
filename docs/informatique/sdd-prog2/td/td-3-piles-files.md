@@ -405,4 +405,4 @@ alors qu'il y a autant d'ouvrantes que de fermantes.
 
     Vérifié : `[(x*y)/(3+a)] – (x²+x-4)` → 1, `[[([0])]]` → 1,
     `(5-z) * [(5+z²])` → 0. Ce même exercice est tombé au
-    [DE 2024](annale-de-2024.md#partie-2-piles-et-files).
+    [DE 2024](../annales/annale-de-2024.md#partie-2-piles-et-files).
