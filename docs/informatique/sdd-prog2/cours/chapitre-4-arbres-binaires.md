@@ -117,7 +117,7 @@ title: "Ch. 4 — Arbres binaires"
     !!! piege "Le cas de base est `pn == NULL`, pas « pn est une feuille »"
         Tester seulement `pn->left == NULL && pn->right == NULL` plante dès qu'un
         nœud a **un seul** fils : l'appel sur le fils absent reçoit `NULL` et lit
-        `pn->left`. C'est une question du [DE 2024](../td/annale-de-2024.md#partie-3-arbres).
+        `pn->left`. C'est une question du [DE 2024](../annales/annale-de-2024.md#partie-3-arbres).
 
     Le comptage des nœuds (`countNode`) suit le même schéma : voir
     [TD 4](../td/td-4-arbres-binaires.md).
