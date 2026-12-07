@@ -5,7 +5,10 @@ title: "Fiche DE — Tout le module"
 # Fiche DE — Tout le module en une page
 
 DE du **12 décembre 2026** : 1 h 50, sans documents ni calculatrice, 60 % de la
-note. Format 2024 : listes ht, piles (parenthésage), arbres (hauteur, ABR, AVL).
+note. Programme officiel : listes chaînées, listes *ht*, listes circulaires ;
+piles et files ; arbres binaires, ABR, AVL. **Hors programme** : listes doublement
+chaînées et tables de hachage. Meilleur entraînement : le
+[DE 2025-2026](../annales/annale-de-2025.md).
 
 !!! abstract "Les 6 réflexes"
     1. **Schéma** avant le code : variables, pointeurs, `NULL`.

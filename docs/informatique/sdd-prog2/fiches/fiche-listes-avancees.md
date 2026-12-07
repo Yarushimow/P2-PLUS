@@ -58,6 +58,9 @@ while (temp != l.tail) { /* traiter */ temp = temp->next; }
 
 ## Liste doublement chaînée
 
+!!! note "Hors programme du DE 2026-2027"
+    Les listes doublement chaînées ne tombent pas au DE.
+
 ```c
 typedef struct s_dcell { struct s_dcell *prec; int value; struct s_dcell *next; } t_dcell;
 typedef struct s_dbl_list { t_dcell *head; } t_dbl_list;
