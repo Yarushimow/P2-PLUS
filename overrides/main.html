@@ -14,6 +14,10 @@
 #}
 {% block extrahead %}
   {{ super() }}
+  <link rel="alternate" type="text/plain" title="Index pour les IA" href="{{ config.site_url }}llms.txt">
+  {% if page and page.meta and page.meta.llms_md %}
+  <link rel="alternate" type="text/markdown" href="{{ config.site_url }}{{ page.file.src_uri }}">
+  {% endif %}
   <script>
     (() => {
       try {

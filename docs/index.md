@@ -21,7 +21,7 @@ Appuie sur ++slash++ pour chercher une notion.
 
 <div class="agenda-evaluations" data-limite="4"></div>
 
-[:octicons-arrow-right-24: Tout l'agenda](agenda.md)
+[:octicons-arrow-right-24: Tout l'agenda](agenda.md) · [:material-robot-happy-outline: Utiliser le site avec une IA](ia.md)
 
 <div class="semestre-choix"></div>
 

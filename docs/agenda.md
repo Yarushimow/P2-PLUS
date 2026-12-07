@@ -1,6 +1,7 @@
 ---
 title: Agenda
 icon: material/timer-sand
+description: Comptes à rebours des prochains CE et DE, supports autorisés et séances restantes par matière.
 hide:
   - toc
 ---

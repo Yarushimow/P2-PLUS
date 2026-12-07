@@ -8,4 +8,5 @@
       {{ config.copyright }}
     </div>
   {% endif %}
+  Pour les IA : <a href="{{ config.site_url }}llms.txt">llms.txt</a>{% if page and page.meta and page.meta.llms_md %} · <a href="{{ config.site_url }}{{ page.file.src_uri }}">version Markdown de cette page</a>{% endif %}
 </div>
