@@ -8,7 +8,16 @@ DE du **12 décembre 2026** : 1 h 50, sans documents ni calculatrice, 60 % de la
 note. Programme officiel : listes chaînées, listes *ht*, listes circulaires ;
 piles et files ; arbres binaires, ABR, AVL. **Hors programme** : listes doublement
 chaînées et tables de hachage. Meilleur entraînement : le
-[DE 2025-2026](../annales/annale-de-2025.md).
+[DE 2025-2026](../annales/annale-de-2025.md), puis 2024, 2023, 2022 dans les
+[Annales](../annales/index.md).
+
+!!! info "La structure du sujet, d'une année à l'autre"
+    **Partie 1, cours (~14 pts)** : définitions (hauteur, ABR, arbre parfait /
+    dégénéré), structures à écrire, un code faux à expliquer, BF, une rotation à
+    dessiner et à coder, les 4 parcours. **Partie 2, exercices (~10 pts + bonus)** :
+    une fonction de liste (`concat`, `removeTailHt`, `addHeadCirc`…), un exercice
+    concret avec une pile ou une file (station-service, colis, calcul postfixé),
+    une fonction récursive sur un arbre, et une fonction « mystère » à expliquer.
 
 !!! abstract "Les 6 réflexes"
     1. **Schéma** avant le code : variables, pointeurs, `NULL`.
@@ -33,6 +42,9 @@ chaînées et tables de hachage. Meilleur entraînement : le
 | ajout en tête / en queue | `void addHead(t_ht_list *, int);` |
 | recherche | `t_cell *search(t_list, int);` |
 | `pop` / `dequeue` | `int pop(t_stack *);` |
+| `pop` / `dequeue` sécurisé | `t_cell *dequeue(t_queue *);` (`NULL` = vide) |
+| pile en tableau pleine ? | `int isFullStack(t_stack);` |
+| concaténer deux listes ht | `void concat(t_ht_list *, t_ht_list *);` |
 | `top` / `isEmpty` | `int top(t_stack);` |
 | hauteur, compter | `int nodeHeight(t_node *);` |
 | insertion ABR | `void insertBST(t_tree *, int);` |
@@ -56,9 +68,20 @@ chaînées et tables de hachage. Meilleur entraînement : le
 | Liste simple | liste vide ; suppression **en tête** (`prev == NULL`) |
 | Liste ht | liste vide (`tail == NULL`) ; mise à jour de `tail` en fin ; `tail = NULL` quand la liste se vide |
 | Circulaire | vide ; **une seule cellule** (`head == tail`, pointe sur elle-même) ; `tail->next = head` après un changement de tête |
-| Double | `prec == NULL` en tête, `next == NULL` en fin |
-| Pile / file | vide avant `pop` / `dequeue` ; pleine avant `push` / `enqueue` (tableau) |
+| Pile / file | vide avant `pop` / `dequeue` ; pleine avant `push` / `enqueue` (tableau) ; `tail = NULL` quand la file se vide |
+| `concat` | une des deux listes vide ; vider `liste2` après (sinon cellules partagées) |
 | Arbre | arbre vide ; nœud à **un seul** fils |
+
+## Les pièges des sujets
+
+| Code dans le sujet | Ce qui ne va pas |
+|--------------------|------------------|
+| `void addHeadStd(t_std_list list, …)` | liste **par valeur** : on modifie une copie |
+| `t_cell new; … list.head = &new;` | cellule **locale**, détruite au `return` : il faut `malloc` |
+| `avail = 0; enqueue(q, v - avail);` | l'ordre des lignes : `avail` est remis à 0 **avant** d'être utilisé |
+| `while (tmp != NULL) { prev = tmp; … }` pour l'avant-dernière | s'arrête sur la **dernière** : tester `prev->next != tail` |
+| vérifier un ABR en comparant chaque nœud à ses fils | insuffisant : **tout** le sous-arbre gauche doit être plus petit |
+| `if (cpt < 0)` en fin de parenthésage, boucle sans `i++` | lire le code tel qu'il est, signaler le bug |
 
 ## Questions qui tombent
 
@@ -69,6 +92,38 @@ chaînées et tables de hachage. Meilleur entraînement : le
 ??? question "« Donnez la valeur retournée par cette fonction pour… »"
     Lire le code **tel qu'il est** (le DE 2024 contenait une boucle sans `i++`)
     et le signaler. Puis dérouler à la main, en notant l'état de la pile.
+
+??? question "« Pourquoi cette fonction, qui compile, n'ajoute rien ? »" (DE 2025)
+    Deux causes à chercher systématiquement : la structure est passée **par
+    valeur** (copie), et/ou la cellule est une **variable locale** au lieu d'un
+    `malloc`.
+
+??? question "« Quelle structure annexe pour le parcours en largeur ? »"
+    Une **file** : on enfile la racine, puis on défile un nœud et on enfile ses
+    fils. FIFO → niveau par niveau. (Préfixe en itératif : une **pile**.)
+
+??? question "« Copier une file avec seulement enqueue / dequeue / createEmptyQueue »" (DE 2025)
+    Pas de `isEmpty` : le premier élément sert de **marqueur**. On le remet en
+    fin, on fait tourner la file en copiant chaque élément, on s'arrête quand on
+    le redéfile.
+
+??? question "« Résultat de ce calcul en notation postfixée ? »" (DE 2025)
+    Nombre → empiler ; opérateur → dépiler A **puis** B, empiler `B op A`.
+    Erreurs : moins de 2 valeurs pour un opérateur, pas exactement 1 valeur à la fin.
+
+??? question "« BF de chaque nœud après cette rotation ? »" (DE 2025)
+    Recalculer les hauteurs **après** avoir dessiné l'arbre tourné. Une rotation
+    simple sur un cas droite-gauche (BF −2, fils droit +1) ne rééquilibre pas :
+    le fils monté passe à +2.
+
+??? question "« Pourquoi un pointeur dans pop / dequeue ? Comment savoir si c'est vide ? »" (DE 2022, 2023)
+    Parce que l'opération **modifie** `head` (et `tail`). Vide : `head == NULL`.
+    Renvoyer `t_cell *` évite la valeur spéciale ambiguë (`NULL` = vide).
+
+??? question "« Que fait cette fonction mystère sur un graphe ? »" (DE 2025, bonus)
+    File + tableau `tag` = **parcours en largeur** : chemin existe-t-il de a à b ?
+    Avec un tableau des prédécesseurs + une pile pour inverser : le **plus court
+    chemin** de a à b.
 
 ??? question "« Quel parcours prouve qu'un arbre est un ABR ? »"
     L'infixe : il doit être trié par ordre croissant.
