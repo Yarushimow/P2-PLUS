@@ -96,7 +96,7 @@ typedef struct s_ht_list { t_cell *head; t_cell *tail; } t_ht_list;
     ```
 
     $O(1)$ grâce à `tail` : pas de parcours. C'est exactement l'erreur du
-    [CC1 2023, Q9](annales-cc-2023.md#cc1-10-octobre-2023) : sans le test, la
+    [CC1 2023, Q9](../annales/annales-cc-2023.md#cc1-10-octobre-2023) : sans le test, la
     ligne `p_list->tail->next = …` plante sur une liste vide.
 
 ### Exercice 2 — Supprimer un groupe : `removeFromHt`

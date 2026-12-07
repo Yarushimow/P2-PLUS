@@ -134,7 +134,7 @@ title: "Annales — CC1 et CC2 (2023)"
     ??? success "Correction"
         **Ligne 47** : si la liste est **vide**, `p_list->tail` vaut `NULL` et
         `p_list->tail->next` déréférence `NULL`. Il manque le cas « liste vide »
-        (`head = tail = nouv`). Version correcte en [TD 2](td-2-listes-avancees.md#exercice-1).
+        (`head = tail = nouv`). Version correcte en [TD 2](../td/td-2-listes-avancees.md#exercice-1).
 
     **Q10.** Dans une liste ht, quand `tail` ne doit-il **pas** être modifié ?
 
@@ -165,7 +165,7 @@ title: "Annales — CC1 et CC2 (2023)"
         **`temp == mycirclist.tail`** : on s'arrête sur la cellule dont la suivante
         est la première, c'est-à-dire la dernière. Remarque : le corps de la boucle
         n'a **pas** été exécuté pour la dernière cellule (même piège qu'au
-        [TD 2, exercice 5](td-2-listes-avancees.md#exercice-5-displaycirclist)).
+        [TD 2, exercice 5](../td/td-2-listes-avancees.md#exercice-5-displaycirclist)).
 
     ## CC2 — 24 octobre 2023
 
