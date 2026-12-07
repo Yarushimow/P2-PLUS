@@ -189,7 +189,7 @@ title: "Ch. 2 — Listes avancées"
         pointer sur une zone libérée. D'où le cas à part, détecté par
         `head == tail`.
 
-    ## Listes doublement chaînées
+    
 
     Chaque cellule pointe sur la suivante **et** sur la précédente : c'est un
     nouveau type de cellule.

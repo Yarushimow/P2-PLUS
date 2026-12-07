@@ -34,7 +34,7 @@ limites.
 
     ---
 
-    DE 2022, 2023, 2024 et CC 2023, sujets officiels et corrections.
+    DE 2022 à 2025 et CC 2023, sujets officiels et corrections.
 
     [:octicons-arrow-right-24: Annales](annales/index.md)
 
@@ -66,7 +66,7 @@ limites.
 | 3. Piles et files | [:material-book-open-variant:](cours/chapitre-3-piles-files.md) | [TD 3](td/td-3-piles-files.md) | [:material-card-text:](fiches/fiche-piles-files.md) |
 | 4. Arbres binaires | [:material-book-open-variant:](cours/chapitre-4-arbres-binaires.md) | [TD 4](td/td-4-arbres-binaires.md) | [:material-card-text:](fiches/fiche-arbres.md) |
 | 5. ABR et AVL | [:material-book-open-variant:](cours/chapitre-5-abr-avl.md) | [TD 5](td/td-5-abr-avl.md) | [:material-card-text:](fiches/fiche-avl.md) |
-| Annales | | [Sujets DE](annales/index.md) · [DE 2022](annales/annale-de-2022.md) · [DE 2023](annales/annale-de-2023.md) · [DE 2024](annales/annale-de-2024.md) · [CC 2023](annales/annales-cc-2023.md) | [Fiche DE](fiches/fiche-de.md) |
+| Annales | | [Sujets DE](annales/index.md) · [DE 2025](annales/annale-de-2025.md) · [DE 2024](annales/annale-de-2024.md) · [DE 2023](annales/annale-de-2023.md) · [DE 2022](annales/annale-de-2022.md) · [CC 2023](annales/annales-cc-2023.md) | [Fiche DE](fiches/fiche-de.md) |
 
 ## Infos pratiques
 
