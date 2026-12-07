@@ -19,6 +19,7 @@ Il n'écrase jamais un fichier existant : on peut le relancer sans risque.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -105,6 +106,7 @@ Choisis une matière :
 def page_matiere(titre: str, code: str, description: str) -> str:
     return f"""---
 title: {titre}
+description: {json.dumps(description, ensure_ascii=False)}
 ---
 
 # {titre} <small>`{code}`</small>

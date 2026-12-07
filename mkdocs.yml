@@ -71,6 +71,10 @@ plugins:
       lang: fr
   - awesome-pages
 
+# Index pour les IA (llms.txt, pages .md, agenda) générés à chaque build : voir hooks/llms.py
+hooks:
+  - hooks/llms.py
+
 markdown_extensions:
   - abbr
   - admonition

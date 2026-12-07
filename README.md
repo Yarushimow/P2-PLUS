@@ -96,3 +96,15 @@ flux iCal de l'emploi du temps Efrei.
   automatiquement par `ajouter_cours.py`).
 - Seuls le module, le type de séance, les horaires et les supports autorisés
   sont publiés (pas de salles ni d'enseignants).
+
+## Index pour les IA (`llms.txt`)
+
+À chaque `mkdocs build`, le hook `hooks/llms.py` génère automatiquement dans le site publié :
+
+- `/llms.txt` : index général des matières (S3 / S4), leurs fiches et l'agenda ;
+- `/<categorie>/<matiere>/llms.txt` et `/<categorie>/<matiere>/llms-full.txt` : plan détaillé et contenu complet par matière ;
+- `/<chemin>/<page>.md` : version Markdown nettoyée de chaque page publique (formules LaTeX conservées, blocs « Version papier » résumés) ;
+- `/agenda/llms.txt` : agenda lisible (évaluations à venir, supports autorisés, séances semaine par semaine).
+
+Rien n'est à maintenir à la main ni commité dans `docs/` ; les TP chiffrés du coffre sont exclus.
+Mode d'emploi pour Gemini, Claude, ChatGPT et NotebookLM : [docs/ia.md](docs/ia.md) (`/ia/` sur le site).
