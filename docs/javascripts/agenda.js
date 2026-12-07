@@ -4,6 +4,11 @@
 //   <div class="agenda-evaluations" data-limite="6"></div>   prochaines évaluations (CE / DE)
 //   <div class="agenda-matiere" data-module="TE302P"></div>  résumé d'une matière
 //   <div class="agenda-tableau"></div>                        tableau de toutes les matières
+//
+// Semestre (javascripts/semestres.js, <html data-semestre="3|4">) : les
+// évaluations et le tableau ne montrent que les matières du semestre choisi.
+// Si le premier cours de ce semestre est à venir, il apparaît en tête des
+// évaluations avec son compte à rebours. Tout est redessiné au changement.
 
 (() => {
   const EVALUATIONS = new Set(["CE", "DE"]);
@@ -21,6 +26,11 @@
   const formatJour = new Intl.DateTimeFormat("fr-FR", {
     timeZone: "Europe/Paris", day: "numeric", month: "long",
   });
+
+  // Semestre d'un module : premier chiffre du code (SM401P → 4, FHS301 → 3)
+  const semestreDe = (code) => (String(code).match(/\d/) || [""])[0];
+  const semestreChoisi = () => document.documentElement.dataset.semestre || "";
+  const duSemestre = (code) => !semestreChoisi() || semestreDe(code) === semestreChoisi();
 
   let donnees = null;
   let minuterie = null;
@@ -109,10 +119,29 @@
     const limite = Number(el.dataset.limite || 0);
     let a_venir = donnees.seances.filter((s) => EVALUATIONS.has(s.type) && s.t1 > maintenant);
     if (el.dataset.module) a_venir = a_venir.filter((s) => s.module === el.dataset.module);
+    else a_venir = a_venir.filter((s) => duSemestre(s.module));
     if (limite) a_venir = a_venir.slice(0, limite);
-    el.innerHTML = a_venir.length
+    const rentree = el.dataset.module ? "" : premierCours(maintenant);
+    const semestre = semestreChoisi();
+    el.innerHTML = rentree + (a_venir.length
       ? a_venir.map(carteEvaluation).join("")
-      : `<p class="agenda-vide">Aucune évaluation à venir dans l'agenda.</p>`;
+      : `<p class="agenda-vide">Aucune évaluation ${semestre && !el.dataset.module ? `du semestre ${semestre} ` : ""}à venir dans l'agenda pour l'instant.</p>`);
+  }
+
+  // Premier cours du semestre choisi, s'il est encore à venir (ex. rentrée du S4)
+  function premierCours(maintenant) {
+    const semestre = semestreChoisi();
+    if (!semestre) return "";
+    const premier = donnees.seances.find((s) => semestreDe(s.module) === semestre);
+    if (!premier || premier.t0 <= maintenant) return "";
+    return `<div class="agenda-carte">
+      <div class="agenda-type agenda-S${semestre}">S${semestre}</div>
+      <div class="agenda-infos">
+        <strong>Premier cours du semestre ${semestre}</strong>
+        <span>${formatDate.format(premier.t0)} · ${echapper(premier.titre)}</span>
+      </div>
+      <div class="agenda-reste">${horloge(premier)}</div>
+    </div>`;
   }
 
   function resume(code, maintenant) {
@@ -150,7 +179,7 @@
   }
 
   function rendreTableau(el, maintenant) {
-    const lignes = Object.keys(donnees.modules).map((code) => {
+    const lignes = Object.keys(donnees.modules).filter(duSemestre).map((code) => {
       const r = resume(code, maintenant);
       const lien = lienMatiere(code);
       const evalTxt = r.prochaineEval
@@ -214,6 +243,10 @@
     clearInterval(minuterie);
     minuterie = setInterval(actualiserHorloges, 1000);
   }
+
+  // Changement de semestre : on redessine (données déjà chargées)
+  new MutationObserver(() => { if (donnees) initialiser(); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ["data-semestre"] });
 
   // navigation.instant : les pages sont chargées sans rechargement complet
   if (typeof document$ !== "undefined") document$.subscribe(initialiser);

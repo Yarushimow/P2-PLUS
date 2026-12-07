@@ -41,6 +41,8 @@ dans le menu de gauche, et change le thème : indigo / noir bleuté pour le S3,
   `<div class="semestre-bloc" data-semestre-bloc="3|4" markdown>`.
 - Sans choix du visiteur, le site s'ouvre sur le S3 avant `extra.debut_s4`
   (`mkdocs.yml`), sur le S4 après. Une page de matière passe le site sur son semestre.
+- Agenda : les évaluations et le tableau ne montrent que le semestre choisi ; si son
+  premier cours est à venir, il s'affiche en tête avec son compte à rebours.
 - Code : `docs/javascripts/semestres.js` et le script du `<head>` dans `overrides/main.html`.
 
 ## Ajouter une matière

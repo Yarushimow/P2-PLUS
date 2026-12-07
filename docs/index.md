@@ -12,7 +12,8 @@ hide:
 Cours, corrections de TD et fiches de révision, matière par matière.
 Appuie sur ++slash++ pour chercher une notion.
 
-[:material-notebook-edit-outline: Mon OneNote](https://1drv.ms/o/c/c3c4d3215cf8054d/IgBEeqXeMpY6RJgayAvnapWqAee10UjrJRUloWHXmlZY7UM?e=gjFICo){ .md-button .md-button--primary target="_blank" rel="noopener" }
+[:material-notebook-edit-outline: Mon OneNote](https://1drv.ms/o/c/c3c4d3215cf8054d/IgBEeqXeMpY6RJgayAvnapWqAee10UjrJRUloWHXmlZY7UM?e=gjFICo){ .md-button .md-button--primary target="_blank" rel="noopener" data-semestre-bloc="3" }
+<span class="md-button onenote-absent" data-semestre-bloc="4" title="Le carnet OneNote du semestre 4 n'existe pas encore">:material-notebook-remove-outline: OneNote du S4 : pas encore créé</span>
 
 </div>
 
@@ -123,8 +124,6 @@ Appuie sur ++slash++ pour chercher une notion.
 <div class="semestre-bloc" data-semestre-bloc="4" markdown>
 
 ## :material-numeric-4-circle: Semestre 4 { .semestre }
-
-<div class="agenda-compte" data-debut="2027-02-01T00:00:00+01:00" data-titre="Premier cours du semestre 4" data-type="S4"></div>
 
 ### :material-sigma: Maths
 

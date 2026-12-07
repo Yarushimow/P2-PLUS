@@ -10,6 +10,8 @@ hide:
 Comptes à rebours calculés à partir de l'emploi du temps Efrei. Mis à jour le
 <span class="agenda-maj">…</span>.
 
+<div class="semestre-choix"></div>
+
 ## Prochaines évaluations
 
 <div class="agenda-evaluations"></div>

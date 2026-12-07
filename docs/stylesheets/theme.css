@@ -330,6 +330,7 @@ html.semestre-transition *::after {
   letter-spacing: 0.04em;
 }
 .agenda-carte .agenda-type.agenda-DE { background: var(--site-badge-2); }
+.agenda-carte .agenda-type.agenda-S3 { background: #4f46e5; }
 .agenda-carte .agenda-type.agenda-S4 { background: #0d9488; }
 .agenda-compte { margin: 0.6rem 0 1rem; }
 .agenda-infos strong { font-weight: 650; }
@@ -667,4 +668,17 @@ html[data-semestre="4"] .md-nav__item[data-semestre="3"] { display: none; }
 @media print {
   .semestre-bouton,
   .md-typeset .semestre-choix { display: none !important; }
+}
+
+/* Bouton OneNote du S4 : pas encore de carnet */
+.md-typeset .md-button.onenote-absent {
+  cursor: default;
+  opacity: 0.7;
+  border-style: dashed;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .md-button.onenote-absent:hover {
+  background: none;
+  border-color: currentColor;
+  color: var(--md-default-fg-color--light);
 }
