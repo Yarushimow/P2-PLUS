@@ -189,7 +189,10 @@ title: "Ch. 2 — Listes avancées"
         pointer sur une zone libérée. D'où le cas à part, détecté par
         `head == tail`.
 
-    
+    ## Listes doublement chaînées
+
+    !!! note "Hors programme du DE 2026-2027"
+        Les listes doublement chaînées ne tombent pas au DE.
 
     Chaque cellule pointe sur la suivante **et** sur la précédente : c'est un
     nouveau type de cellule.
