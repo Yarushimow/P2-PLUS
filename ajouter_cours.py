@@ -87,12 +87,16 @@ title: {titre}
 # :{icone}: {titre}
 
 Choisis une matière :
+
+<div class="semestre-choix"></div>
 """ + "".join(f"""
-## Semestre {s}
+<div class="semestre-bloc" data-semestre-bloc="{s}" markdown>
 
 <div class="grid cards" markdown>
 
 {marqueur_cartes_categorie(s)}
+
+</div>
 
 </div>
 """ for s in SEMESTRES)

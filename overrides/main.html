@@ -26,6 +26,34 @@
       }
     })();
   </script>
+  {#-
+    Semestre affiché (javascripts/semestres.js) : posé ici, dans le <head>,
+    pour que le thème du semestre s'applique sans clignotement.
+    Sur une page de matière, c'est le semestre de la matière (3e caractère
+    du code, ex. SM401P → 4) ; ailleurs, le choix mémorisé ; sans choix, le
+    semestre en cours d'après la date de rentrée du S4 (extra.debut_s4).
+  -#}
+  {%- set ns = namespace(semestre="") -%}
+  {%- for parent in page.ancestors if parent.title and parent.title.endswith(")") and "(" in parent.title -%}
+    {%- set code = parent.title.split("(")[-1][:-1] -%}
+    {%- if code | length >= 3 and code[2] in "34" -%}{%- set ns.semestre = code[2] -%}{%- endif -%}
+  {%- endfor %}
+  <script>
+    (() => {
+      const page = "{{ ns.semestre }}";
+      let s = page;
+      try {
+        if (page) localStorage.setItem("semestre", page);
+        else s = localStorage.getItem("semestre");
+      } catch (e) {
+        /* stockage indisponible */
+      }
+      if (s !== "3" && s !== "4") {
+        s = Date.now() >= Date.parse("{{ config.extra.debut_s4 }}") ? "4" : "3";
+      }
+      document.documentElement.dataset.semestre = s;
+    })();
+  </script>
   {#- Mesure d'audience GoatCounter : les pages vues sont comptées par
       javascripts/statistiques.js (navigation instantanée), d'où no_onload. -#}
   {% if config.extra.goatcounter %}

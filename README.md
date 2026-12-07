@@ -29,6 +29,20 @@ Schémas SVG des cours de Champs EM : générés par `python outils/schemas_cham
 (numpy + matplotlib) dans `docs/physique-elec/champs-em/cours/_schemas/`, puis inclus avec
 `--8<-- "docs/physique-elec/champs-em/cours/_schemas/<nom>.svg"`. Leurs couleurs suivent le thème.
 
+## Semestres
+
+Un bouton **S3 / S4** dans l'en-tête (et un sélecteur sur l'accueil et les pages de
+catégorie) n'affiche que les matières du semestre choisi, dans les cartes comme
+dans le menu de gauche, et change le thème : indigo / noir bleuté pour le S3,
+émeraude / noir vert pour le S4 (`docs/stylesheets/theme.css`).
+
+- Le semestre d'une matière se lit dans son code (3e caractère : `SM401P` → S4).
+- Sur l'accueil et les pages de catégorie, chaque semestre est dans un
+  `<div class="semestre-bloc" data-semestre-bloc="3|4" markdown>`.
+- Sans choix du visiteur, le site s'ouvre sur le S3 avant `extra.debut_s4`
+  (`mkdocs.yml`), sur le S4 après. Une page de matière passe le site sur son semestre.
+- Code : `docs/javascripts/semestres.js` et le script du `<head>` dans `overrides/main.html`.
+
 ## Ajouter une matière
 
 ```bash

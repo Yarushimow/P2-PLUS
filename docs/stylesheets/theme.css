@@ -19,6 +19,8 @@
   --site-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.25);
   --site-shadow-hover: 0 2px 4px rgba(15, 23, 42, 0.06), 0 16px 32px -16px rgba(79, 70, 229, 0.35);
   --site-radius: 12px;
+  --site-badge: #4f46e5;
+  --site-badge-2: #7c3aed;
 }
 
 [data-md-color-scheme="slate"] {
@@ -44,6 +46,60 @@
   --site-border: #232734;
   --site-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
   --site-shadow-hover: 0 12px 32px -16px rgba(129, 140, 248, 0.45);
+}
+
+/* ---------- Thème du semestre 4 : vert émeraude ----------
+   Le semestre 3 garde le thème ci-dessus (indigo, noir bleuté en sombre).
+   <html data-semestre="4"> est posé par overrides/main.html et
+   javascripts/semestres.js. */
+html[data-semestre="4"],
+html[data-semestre="4"] [data-md-color-scheme="default"] {
+  --md-primary-fg-color: #059669;
+  --md-primary-fg-color--light: #10b981;
+  --md-primary-fg-color--dark: #047857;
+  --md-accent-fg-color: #0d9488;
+  --md-accent-fg-color--transparent: rgba(13, 148, 136, 0.1);
+  --md-typeset-a-color: #047857;
+
+  --site-surface-2: #f4f8f6;
+  --site-border: #e1ebe6;
+  --site-shadow-hover: 0 2px 4px rgba(15, 23, 42, 0.06), 0 16px 32px -16px rgba(5, 150, 105, 0.35);
+  --site-badge: #047857;
+  --site-badge-2: #0f766e;
+}
+
+html[data-semestre="4"] [data-md-color-scheme="slate"] {
+  --md-hue: 160;
+  --md-default-bg-color: #0a110e;
+  --md-default-bg-color--light: rgba(10, 17, 14, 0.54);
+  --md-default-fg-color: rgba(234, 245, 240, 0.92);
+  --md-default-fg-color--light: rgba(234, 245, 240, 0.62);
+  --md-default-fg-color--lighter: rgba(234, 245, 240, 0.32);
+  --md-default-fg-color--lightest: rgba(234, 245, 240, 0.1);
+  --md-code-bg-color: #121b17;
+  --md-primary-fg-color: #34d399;
+  --md-primary-fg-color--light: #6ee7b7;
+  --md-primary-fg-color--dark: #10b981;
+  --md-accent-fg-color: #2dd4bf;
+  --md-accent-fg-color--transparent: rgba(45, 212, 191, 0.12);
+  --md-typeset-a-color: #6ee7b7;
+  --md-footer-bg-color: #080e0b;
+  --md-footer-bg-color--dark: #060a08;
+
+  --site-surface: #111915;
+  --site-surface-2: #0e1512;
+  --site-border: #1d2a24;
+  --site-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --site-shadow-hover: 0 12px 32px -16px rgba(52, 211, 153, 0.45);
+}
+
+/* Fondu des couleurs pendant un changement de semestre (semestres.js) */
+html.semestre-transition,
+html.semestre-transition *,
+html.semestre-transition *::before,
+html.semestre-transition *::after {
+  transition: background-color 0.45s ease, border-color 0.45s ease, color 0.45s ease,
+              fill 0.45s ease, box-shadow 0.45s ease !important;
 }
 
 /* ---------- En-tête et onglets : neutres, avec une simple bordure ---------- */
@@ -268,12 +324,12 @@
 .agenda-carte.bientot { border-left-color: #f59e0b; }
 .agenda-carte.urgent { border-left-color: #ef4444; }
 .agenda-carte .agenda-type {
-  background: #4f46e5;
+  background: var(--site-badge);
   border-radius: 6px;
   font-size: 0.7rem;
   letter-spacing: 0.04em;
 }
-.agenda-carte .agenda-type.agenda-DE { background: #7c3aed; }
+.agenda-carte .agenda-type.agenda-DE { background: var(--site-badge-2); }
 .agenda-carte .agenda-type.agenda-S4 { background: #0d9488; }
 .agenda-compte { margin: 0.6rem 0 1rem; }
 .agenda-infos strong { font-weight: 650; }
@@ -469,7 +525,7 @@
   border: 0;
   border-left: 4px solid var(--md-primary-fg-color);
   border-radius: 10px;
-  background: var(--md-primary-fg-color--transparent, rgba(79, 70, 229, 0.08));
+  background: color-mix(in srgb, var(--md-primary-fg-color) 9%, transparent);
 }
 .md-typeset .semestre-vide {
   padding: 1.1rem 1.2rem;
@@ -519,4 +575,96 @@
   font-size: 0.6rem;
   font-weight: 700;
   vertical-align: middle;
+}
+
+/* ==================================================================== */
+/* Choix du semestre (javascripts/semestres.js)                         */
+/* ==================================================================== */
+/* Contenus et menu : seul le semestre choisi est affiché
+   (sans JavaScript, l'attribut n'est pas posé et tout reste visible) */
+html[data-semestre="3"] [data-semestre-bloc="4"],
+html[data-semestre="4"] [data-semestre-bloc="3"],
+html[data-semestre="3"] .md-nav__item[data-semestre="4"],
+html[data-semestre="4"] .md-nav__item[data-semestre="3"] { display: none; }
+
+/* Le premier titre d'un bloc de semestre colle au sélecteur */
+.md-typeset .semestre-bloc > h2.semestre:first-child { margin-top: 1.2rem; }
+
+/* Bouton S3 / S4 de l'en-tête */
+.semestre-bouton {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  margin: 0 0.3rem;
+  padding: 0.12rem;
+  border: 1px solid var(--site-border);
+  border-radius: 999px;
+  background: var(--site-surface-2);
+}
+.semestre-bouton__choix {
+  padding: 0.18rem 0.55rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--md-default-fg-color--light);
+  font: inherit;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.semestre-bouton__choix:hover { color: var(--md-primary-fg-color); }
+.semestre-bouton__choix[aria-pressed="true"] {
+  background: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  cursor: default;
+}
+[data-md-color-scheme="slate"] .semestre-bouton__choix[aria-pressed="true"] { color: #0b0d12; }
+.semestre-bouton__choix:focus-visible,
+.semestre-choix__bouton:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
+
+/* Sélecteur de la page d'accueil et des pages de catégorie */
+.md-typeset .semestre-choix {
+  display: flex;
+  gap: 0.3rem;
+  width: fit-content;
+  margin: 1.6rem 0 0.6rem;
+  padding: 0.25rem;
+  border: 1px solid var(--site-border);
+  border-radius: 999px;
+  background: var(--site-surface);
+  box-shadow: var(--site-shadow);
+}
+.md-typeset .semestre-choix:empty { display: none; }
+.semestre-choix__bouton {
+  padding: 0.4rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--md-default-fg-color--light);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.semestre-choix__bouton:hover { color: var(--md-primary-fg-color); background: var(--md-accent-fg-color--transparent); }
+.semestre-choix__bouton[aria-pressed="true"] {
+  background: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  cursor: default;
+}
+[data-md-color-scheme="slate"] .semestre-choix__bouton[aria-pressed="true"] { color: #0b0d12; }
+
+@media screen and (max-width: 44.9375em) {
+  .semestre-bouton { margin: 0 0.1rem; }
+  .semestre-bouton__choix { padding: 0.18rem 0.42rem; }
+}
+
+@media print {
+  .semestre-bouton,
+  .md-typeset .semestre-choix { display: none !important; }
 }

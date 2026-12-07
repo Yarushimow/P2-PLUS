@@ -12,14 +12,20 @@
 
   const LIEN = 120;      // distance max. d'un fil entre deux particules
   const ATTRAPE = 140;   // distance max. d'un fil vers le curseur
-  // Points : gris #606060 en sombre, indigo #4f46e5 en clair.
+  // Points : gris #606060 en sombre, couleur du thème en clair
+  // (indigo au semestre 3, émeraude au semestre 4 : voir semestres.js).
   // Fils : blancs en sombre, ardoise en clair.
   const TEINTES = {
     sombre: { point: "rgb(96, 96, 96)", fil: [255, 255, 255], force: 0.4 },
     clair: { point: "rgb(79, 70, 229)", fil: [30, 41, 59], force: 0.28 },
   };
+  const POINT_S4 = "rgb(5, 150, 105)";
   const sombre = () => document.body.getAttribute("data-md-color-scheme") === "slate";
-  const teinte = () => TEINTES[sombre() ? "sombre" : "clair"];
+  const teinte = () => {
+    if (sombre()) return TEINTES.sombre;
+    return document.documentElement.dataset.semestre === "4"
+      ? { ...TEINTES.clair, point: POINT_S4 } : TEINTES.clair;
+  };
 
   // Choix du visiteur (« on » / « off »), sinon selon le mode
   const CLE = "particules";
@@ -134,6 +140,7 @@
 
     const theme = new MutationObserver(() => { t = teinte(); });
     theme.observe(document.body, { attributes: true, attributeFilter: ["data-md-color-scheme"] });
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-semestre"] });
     window.addEventListener("resize", redimensionner);
     window.addEventListener("pointermove", bouger, { passive: true });
     document.addEventListener("pointerleave", sortir);

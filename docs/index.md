@@ -22,6 +22,10 @@ Appuie sur ++slash++ pour chercher une notion.
 
 [:octicons-arrow-right-24: Tout l'agenda](agenda.md)
 
+<div class="semestre-choix"></div>
+
+<div class="semestre-bloc" data-semestre-bloc="3" markdown>
+
 ## :material-numeric-3-circle: Semestre 3 { .semestre }
 
 ### :material-sigma: Maths
@@ -113,6 +117,10 @@ Appuie sur ++slash++ pour chercher une notion.
 </div>
 
 <!-- categories:fin -->
+
+</div>
+
+<div class="semestre-bloc" data-semestre-bloc="4" markdown>
 
 ## :material-numeric-4-circle: Semestre 4 { .semestre }
 
@@ -215,3 +223,5 @@ Appuie sur ++slash++ pour chercher une notion.
 </div>
 
 <!-- categories-s4:fin -->
+
+</div>

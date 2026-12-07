@@ -6,7 +6,9 @@ title: Informatique générale
 
 Choisis une matière :
 
-## Semestre 3
+<div class="semestre-choix"></div>
+
+<div class="semestre-bloc" data-semestre-bloc="3" markdown>
 
 <div class="grid cards" markdown>
 
@@ -38,7 +40,9 @@ Choisis une matière :
 
 </div>
 
-## Semestre 4
+</div>
+
+<div class="semestre-bloc" data-semestre-bloc="4" markdown>
 
 <div class="grid cards" markdown>
 
@@ -67,5 +71,7 @@ Choisis une matière :
     [:octicons-arrow-right-24: Réviser](bdd-1/index.md)
 
 <!-- cartes-s4 -->
+
+</div>
 
 </div>

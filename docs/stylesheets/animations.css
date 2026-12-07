@@ -44,7 +44,7 @@
   /* ---------- Bandeau d'accueil : dégradé qui respire ---------- */
   .md-typeset .accueil-hero {
     background:
-      linear-gradient(120deg, var(--md-accent-fg-color--transparent), transparent 40%, rgba(99, 102, 241, 0.08) 70%, transparent),
+      linear-gradient(120deg, var(--md-accent-fg-color--transparent), transparent 40%, color-mix(in srgb, var(--md-primary-fg-color--light) 8%, transparent) 70%, transparent),
       var(--site-surface);
     background-size: 220% 220%, auto;
     animation: degrade 14s ease-in-out infinite;
