@@ -1,11 +1,18 @@
 ---
 title: "Formulaire — Probabilités"
+description: "Toutes les formules des 4 chapitres de probabilités, avec ce qui est donné au DE du 17 décembre."
 ---
 
 # Formulaire — Probabilités
 
-Uniquement les formules, dans l'ordre du poly. Les explications sont dans la
+Uniquement les formules des **4 chapitres**, dans l'ordre du poly. Les explications sont dans la
 [fiche CE](fiche-ce-chapitres-1-3.md) et les [notes de cours](../cours/index.md).
+
+!!! info "DE du jeudi 17 décembre 2026 (13h50-15h40)"
+    Le DE porte sur les quatre chapitres. D'après le message du prof (14/12), sont **donnés le jour du DE**,
+    donc inutiles à apprendre : les **variances** des lois uniformes (discrète et continue), binomiale,
+    binomiale négative, Poisson et exponentielle, la **densité de la loi normale** et la **table de $\Phi$**.
+    Tout le reste de ce formulaire est **à connaître**. Les formules données sont marquées :material-gift-outline:.
 
 ## Chapitre 1 — Espace probabilisé
 
@@ -158,16 +165,25 @@ V(\overline{X}_n) = \frac{\sigma^2}{n}
 \operatorname{Cov}(\overline{X}_n, X_k) = \frac{\sigma^2}{n}
 $$
 
-### Lois usuelles (hors CE, pour le DE)
+### Lois usuelles discrètes
 
 | Loi | $X(\Omega)$ | $P(X = k)$ | $E(X)$ | $V(X)$ |
 |---|---|---|---|---|
-| Uniforme $\mathcal U([\![1, n]\!])$ | $[\![1, n]\!]$ | $\dfrac{1}{n}$ | $\dfrac{n + 1}{2}$ | $\dfrac{n^2 - 1}{12}$ |
+| Uniforme $\mathcal U([\![1, n]\!])$ | $[\![1, n]\!]$ | $\dfrac{1}{n}$ | $\dfrac{n + 1}{2}$ | $\dfrac{n^2 - 1}{12}$ :material-gift-outline: |
 | Bernoulli $\mathcal B(p)$ | $\{0, 1\}$ | $P(X = 1) = p$ | $p$ | $p(1 - p)$ |
-| Binomiale $\mathcal B(n, p)$ | $[\![0, n]\!]$ | $\dbinom{n}{k} p^k (1 - p)^{n - k}$ | $np$ | $np(1 - p)$ |
-| Binomiale négative $\mathcal{BN}(r, p)$ | $[\![r, +\infty[\![$ | $\dbinom{k - 1}{r - 1} p^r (1 - p)^{k - r}$ | $\dfrac{r}{p}$ | $\dfrac{r(1 - p)}{p^2}$ |
-| Géométrique ($r = 1$) | $\mathbb N^*$ | $(1 - p)^{k - 1} p$ | $\dfrac{1}{p}$ | $\dfrac{1 - p}{p^2}$ |
-| Poisson $\mathcal P(\lambda)$ | $\mathbb N$ | $e^{-\lambda} \dfrac{\lambda^k}{k!}$ | $\lambda$ | $\lambda$ |
+| Binomiale $\mathcal B(n, p)$ | $[\![0, n]\!]$ | $\dbinom{n}{k} p^k (1 - p)^{n - k}$ | $np$ | $np(1 - p)$ :material-gift-outline: |
+| Binomiale négative $\mathcal{BN}(r, p)$ | $[\![r, +\infty[\![$ | $\dbinom{k - 1}{r - 1} p^r (1 - p)^{k - r}$ | $\dfrac{r}{p}$ | $\dfrac{r(1 - p)}{p^2}$ :material-gift-outline: |
+| Géométrique ($r = 1$) | $\mathbb N^*$ | $(1 - p)^{k - 1} p$ | $\dfrac{1}{p}$ | $\dfrac{1 - p}{p^2}$ :material-gift-outline: |
+| Poisson $\mathcal P(\lambda)$ | $\mathbb N$ | $e^{-\lambda} \dfrac{\lambda^k}{k!}$ | $\lambda$ | $\lambda$ :material-gift-outline: |
+
+**Reconnaître la loi** (le formulaire ne le fait pas pour toi) :
+
+| $X$ compte… | Loi |
+|---|---|
+| une valeur tirée au hasard parmi $n$ équiprobables | Uniforme |
+| le nombre de succès sur $n$ essais indépendants de même proba $p$ | Binomiale $\mathcal B(n, p)$ |
+| le nombre d'essais nécessaires pour obtenir $r$ succès | Binomiale négative $\mathcal{BN}(r, p)$ |
+| le nombre d'évènements rares sur une durée ou une zone, de moyenne $\lambda$ | Poisson $\mathcal P(\lambda)$ |
 
 | Propriété | Formule |
 |---|---|
@@ -184,4 +200,101 @@ $$
 \sum_{k=1}^n k^2 = \frac{n(n + 1)(2n + 1)}{6}
 \qquad
 \sum_{k=0}^{+\infty} \frac{\lambda^k}{k!} = e^{\lambda}
+$$
+
+## Chapitre 4 — Variables aléatoires continues
+
+!!! tip "Discret → continu"
+    $P(X = x_i) \to f(x)\,dx$, $\quad \sum \to \int$. Toutes les règles de calcul du chapitre 3
+    (linéarité, $V(aX + b)$, covariance…) restent vraies.
+
+### Densité et fonction de répartition
+
+| | Formule |
+|---|---|
+| Densité | $f \ge 0$ et $\displaystyle\int_{-\infty}^{+\infty} f(x)\,dx = 1$ |
+| Probabilité | $P(X \in B) = \displaystyle\int_B f(x)\,dx$, $\quad P(a \le X \le b) = \displaystyle\int_a^b f(x)\,dx$ |
+| Un point | $P(X = a) = 0$, donc $P(X < a) = P(X \le a)$ |
+| Fonction de répartition | $F(x) = P(X \le x) = \displaystyle\int_{-\infty}^{x} f(t)\,dt$ |
+| Avec $F$ | $P(a \le X \le b) = F(b) - F(a)$, $\quad P(X > a) = 1 - F(a)$ |
+| Densité depuis $F$ | $f = F'$ |
+| Conditionnement | $P(X \in A \mid X \in B) = \dfrac{P(X \in A \cap B)}{P(X \in B)}$ |
+
+!!! piege "Une densité n'est pas une probabilité"
+    $f(x)$ peut dépasser 1. C'est l'**aire** sous la courbe qui est une probabilité.
+
+**Densité de $Y = g(X)$** (méthode de la fonction de répartition)
+
+1. Trouver le support de $Y$.
+2. Écrire $\{Y \le y\}$ comme un évènement sur $X$. Exemple : $\{X^2 \le y\} = \{-\sqrt y \le X \le \sqrt y\}$ pour $y \ge 0$.
+3. En déduire $F_Y(y)$ avec $F_X$ ou une intégrale de $f_X$.
+4. Dériver : $f_Y = F_Y'$.
+
+### Espérance, variance
+
+| | Formule |
+|---|---|
+| Espérance | $E(X) = \displaystyle\int_{-\infty}^{+\infty} x\,f(x)\,dx$ |
+| Transfert | $E\big(g(X)\big) = \displaystyle\int_{-\infty}^{+\infty} g(x)\,f(x)\,dx$ |
+| Variance | $V(X) = E(X^2) - E(X)^2$, $\quad E(X^2) = \displaystyle\int x^2 f(x)\,dx$ |
+| Règles | $E(aX + b) = aE(X) + b$, $\quad V(aX + b) = a^2 V(X)$ |
+
+### Couples de variables continues
+
+| | Formule |
+|---|---|
+| Densité conjointe | $P\big((X, Y) \in C\big) = \displaystyle\iint_C f_{X,Y}(x, y)\,dx\,dy$, $\quad \iint f_{X,Y} = 1$ |
+| Marginales | $f_X(x) = \displaystyle\int_{-\infty}^{+\infty} f_{X,Y}(x, y)\,dy$, $\quad f_Y(y) = \displaystyle\int_{-\infty}^{+\infty} f_{X,Y}(x, y)\,dx$ |
+| Indépendance | $f_{X,Y}(x, y) = f_X(x)\,f_Y(y)$ pour tous $x, y$ |
+| Transfert (couple) | $E\big(g(X, Y)\big) = \displaystyle\iint g(x, y)\,f_{X,Y}(x, y)\,dx\,dy$ |
+| Indépendantes | $P(X \in A,\ Y \in B) = P(X \in A)\,P(Y \in B)$ |
+
+### Lois usuelles continues
+
+| Loi | Densité | $F(x)$ | $E(X)$ | $V(X)$ |
+|---|---|---|---|---|
+| Uniforme $\mathcal U([a, b])$ | $\dfrac{1}{b - a}$ sur $[a, b]$, 0 sinon | $\dfrac{x - a}{b - a}$ sur $[a, b]$ | $\dfrac{a + b}{2}$ | $\dfrac{(b - a)^2}{12}$ :material-gift-outline: |
+| Exponentielle $\mathcal E(\lambda)$ | $\lambda e^{-\lambda x}$ pour $x \ge 0$, 0 sinon | $1 - e^{-\lambda x}$ pour $x \ge 0$ | $\dfrac{1}{\lambda}$ | $\dfrac{1}{\lambda^2}$ :material-gift-outline: |
+| Normale $\mathcal N(\mu, \sigma)$ | $\dfrac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x - \mu)^2}{2\sigma^2}}$ :material-gift-outline: | $\Phi\left(\dfrac{x - \mu}{\sigma}\right)$ | $\mu$ | $\sigma^2$ |
+
+**Uniforme sur une réunion d'intervalles** : densité constante $= \dfrac{1}{\text{longueur totale}}$ sur la réunion.
+Exemple : sur $[-3, -1] \cup [2, 4]$, longueur $2 + 2 = 4$, donc $f = \dfrac14$.
+
+**Exponentielle**
+
+| | Formule |
+|---|---|
+| Survie | $P(X > x) = e^{-\lambda x}$ |
+| Sans mémoire | $P(X > t + s \mid X > t) = P(X > s)$ |
+| Minimum de deux exponentielles indépendantes | $P\big(\min(X, Y) > s\big) = e^{-\lambda s}\,e^{-\nu s} = e^{-(\lambda + \nu)s}$ |
+
+!!! piege "Paramètre"
+    Une durée **moyenne** de 5 min donne $\lambda = \dfrac15$, pas $\lambda = 5$.
+
+**Normale**
+
+| | Formule |
+|---|---|
+| Centrer-réduire | $Z = \dfrac{X - \mu}{\sigma} \sim \mathcal N(0, 1)$ (on divise par $\sigma$, pas par $\sigma^2$) |
+| Fonction $\Phi$ | $\Phi(z) = P(Z \le z)$, lue dans la table :material-gift-outline: |
+| Calculs | $P(X \le x) = \Phi\left(\dfrac{x - \mu}{\sigma}\right)$, $\quad P(a \le X \le b) = \Phi\left(\dfrac{b - \mu}{\sigma}\right) - \Phi\left(\dfrac{a - \mu}{\sigma}\right)$ |
+| Symétrie | $\Phi(-z) = 1 - \Phi(z)$, $\quad P(Z \ge z) = 1 - \Phi(z)$, $\quad \Phi(0) = \dfrac12$ |
+| Combinaison (indépendantes) | $aX + bY \sim \mathcal N\left(a\mu_1 + b\mu_2,\ \sqrt{a^2\sigma_1^2 + b^2\sigma_2^2}\right)$ |
+| Binomiale → normale | $\dfrac{X_n - np}{\sqrt{np(1 - p)}} \to \mathcal N(0, 1)$ si $X_n \sim \mathcal B(n, p)$ |
+| TCL | $\dfrac{\overline X_n - \mu}{\sigma / \sqrt n} \to \mathcal N(0, 1)$ |
+
+**Retrouver $\mu$ et $\sigma$** à partir de deux pourcentages : traduire chaque pourcentage en
+$\dfrac{x_i - \mu}{\sigma} = z_i$ avec la table, puis résoudre le système de 2 équations
+$x_1 = \mu + z_1\sigma$, $\ x_2 = \mu + z_2\sigma$.
+
+**Intégrales utiles**
+
+$$
+\int_0^{+\infty} \lambda e^{-\lambda x}\,dx = 1
+\qquad
+\int x^n\,dx = \frac{x^{n+1}}{n+1}
+\qquad
+\int \sin x\,dx = -\cos x
+\qquad
+\int u\,v' = [uv] - \int u'\,v
 $$
