@@ -72,7 +72,7 @@ charges ou de courants pour choisir la bonne méthode**, intégration directe ou
 | 3. Symétries, flux et théorème de Gauss | [:material-book-open-variant:](cours/chapitre-3-gauss.md) | [TD 3](td/td-3-theoreme-gauss.md) | [:material-card-text:](fiches/fiche-gauss.md) | [:material-play-circle:](simulations/simulations-champs.html#gauss) |
 | 4. Champ magnétique, Liénard, Biot-Savart | [:material-book-open-variant:](cours/chapitre-4-biot-savart.md) | [TD 4](td/td-4-champ-magnetique.md) | [:material-card-text:](fiches/fiche-magnetostatique.md) | [:material-play-circle:](simulations/simulations-champs.html#ampere) |
 | 5. Théorème d'Ampère, flux magnétique | [:material-book-open-variant:](cours/chapitre-5-ampere.md) | [TD 5](td/td-5-theoreme-ampere.md) | [:material-card-text:](fiches/fiche-magnetostatique.md) | [:material-play-circle:](simulations/simulations-champs.html#ampere) |
-| Annales | | [Sujets CE/DE](annales/index.md) · [DE 2022](annales/annale-de-2022.md) · [DE 2023](annales/annale-de-2023.md) | [Formulaire](fiches/formulaire.md) | |
+| Annales | | [Sujets CE/DE](annales/index.md) · [DE 2022](annales/annale-de-2022.md) · [DE 2023](annales/annale-de-2023.md) | [Formulaire](fiches/formulaire.md) · [Fiche DE](fiches/fiche-de.md) | |
 
 ## Infos pratiques
 

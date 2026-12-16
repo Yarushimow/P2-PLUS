@@ -1,6 +1,7 @@
 title: Fiches
 nav:
   - index.md
+  - fiche-de.md
   - fiche-electrostatique.md
   - fiche-gauss.md
   - fiche-magnetostatique.md
