@@ -1,15 +1,106 @@
 ---
 title: "Fiche DE — Toutes les méthodes"
-description: "Fiche DE de Fonctions de plusieurs variables : pour chaque situation des chapitres 1 à 7, la méthode à appliquer, avec schémas et arbres de décision."
+description: "Fiche DE de Fonctions de plusieurs variables : points faibles personnels, puis pour chaque situation des chapitres 1 à 7 la méthode à appliquer, avec schémas, arbres de décision et exemples rédigés."
 ---
 
 # Fiche DE — Situation → méthode
 
 DE du **vendredi 18 décembre**, 1 h 50. Programme : **chapitres 1 à 7**.
 
+**Avant le DE** : relire d'abord [Mes points faibles](#mes-points-faibles-a-relire-en-premier), puis les tableaux des chapitres 4 et 7.
+
 !!! abstract "Le principe"
     En FDPV, on ne réfléchit pas longtemps : on **reconnaît la situation**, puis on applique la méthode.
     Chaque tableau ci-dessous se lit « je vois ça → je fais ça ».
+
+## Mes points faibles (à relire en premier)
+
+D'après les erreurs faites pendant les révisions : **les méthodes sont acquises, les points perdus viennent
+des fins de calcul et des cas oubliés**. Aller toujours **jusqu'au résultat final** et **traiter chaque cas**.
+
+### 1. Domaines et courbes de niveau
+
+!!! piege "Erreurs faites"
+    - $\ln$ au **dénominateur** : oublier $\ln(A) \neq 0$, c'est-à-dire **$A \neq 1$** (en plus de $A > 0$).
+    - Sens de l'inégalité : $4 - x^2 - y^2 \geq 0 \iff x^2 + y^2 \mathbf{\leq} 4$ (intérieur), pas $\geq$.
+    - Dire « ln(1) exclu » sans le **traduire en $x, y$** : $4 - x^2 - y^2 \neq 1 \iff x^2 + y^2 \neq 3$.
+    - Confondre **surface** et **courbe de niveau** : $z = \sqrt{x^2 + y^2}$ est un **cône** (surface) ; ses niveaux sont des **cercles** de rayon $k$.
+
+!!! methode "Réflexes"
+    1. « = » donne la courbe frontière, un **point test** donne le côté, strict / large donne pointillés / trait plein.
+    2. Ellipse : diviser par $k$ et faire descendre les coefficients, $x^2 + 4y^2 = k \iff \frac{x^2}{k} + \frac{y^2}{k/4} = 1$, demi-axes $\sqrt k$ et $\frac{\sqrt k}{2}$.
+    3. Niveaux : **trois cas** selon $k$ (vide / un point / une courbe), avec la raison du vide (« une racine est toujours $\geq 0$ »).
+
+### 2. Limites
+
+!!! piege "Erreurs faites"
+    - Conclure « la limite vaut 0 » parce que **toutes les droites** donnent 0. Les droites ne **prouvent** jamais une limite.
+    - Dénominateur **non homogène** ($x^2 + y^4$) : les droites donnent 0, mais la parabole $x = y^2$ donne $\frac12$ → **pas de limite**.
+
+!!! methode "Réflexes"
+    | Situation | Je fais |
+    |-----------|---------|
+    | $p > q$ (limite 0 probable) | **Majoration** directe : $\frac{x^2}{x^2 + y^2} \leq 1$ donc $\lvert f\rvert \leq \lvert y\rvert \to 0$. Pas de droites |
+    | $p = q$ | $y = mx$ : il reste du $m$, donc $m = 0$ et $m = 1$ donnent deux valeurs → pas de limite |
+    | $x^2 + y^4$ ou $x^4 + y^2$ en bas | Parabole qui égalise : $x = y^2$ ou $y = x^2$ |
+    | $x^2 + y^2$ en bloc | Poser $t = x^2 + y^2 \to 0$ : $\frac{\sin t}{t} \to 1$, $\frac{e^t - 1}{t} \to 1$, $\frac{\ln(1 + t)}{t} \to 1$, $\frac{1 - \cos t}{t^2} \to \frac12$ |
+    | Continuité | Limite **puis comparer à $f(0, 0)$** |
+
+### 3. Dérivées partielles
+
+!!! piege "Erreurs faites"
+    - Oublier la **règle du produit** : $f = x^2 e^{xy}$ donne $f_x = 2x\,e^{xy} + x^2\,y\,e^{xy}$ (les **deux** facteurs dépendent de $x$).
+    - Définition au point : oublier le dénominateur. $f = \frac{x^3}{x^2 + y^2}$ : $f(h, 0) = \frac{h^3}{h^2} = h$, **puis** $\frac{h - 0}{h} = 1$.
+    - Plan tangent ou EDP laissés à la formule, **sans le résultat final**.
+
+!!! methode "Réflexes"
+    - Plan tangent : calculer $f(a, b)$, $f_x(a, b)$, $f_y(a, b)$ **en nombres**, puis simplifier : $z = 4x + y - 3$.
+    - EDP avec $u = x + y$, $v = x - y$ : $f_x = g_u + g_v$, $f_y = g_u - g_v$ ; remplacer, simplifier, conclure **$f(x, y) = \varphi(x + y)$** avec $\varphi$ quelconque.
+
+### 4. Intégrales (point le plus faible)
+
+!!! piege "Erreurs faites"
+    - Ne pas savoir où trouver les **bornes de $x$** : ce sont les **abscisses des intersections** (résoudre bas = haut).
+    - Oublier les bornes de $\theta$ en polaires.
+
+!!! methode "Réflexes"
+    1. Intersections : $x^2 = x + 2 \iff (x - 2)(x + 1) = 0$, donc $x \in [-1, 2]$.
+    2. Qui est en bas ? Tester $x = 0$.
+    3. $f$ ne dépend pas de $y$ : $\int_{\text{bas}}^{\text{haut}} f\,dy = f \times (\text{haut} - \text{bas})$.
+    4. Polaires : **$r\,dr\,d\theta$**, et si tout se sépare, **produit de deux intégrales simples**.
+    5. Inversion de l'ordre (rare, souvent en QCM) : dessiner, $y$ = nombres (bas et haut du domaine), $x$ = courbe de **gauche** → courbe de **droite**.
+
+    | Zone | $\theta$ |
+    |------|----------|
+    | $x \geq 0$, $y \geq 0$ | $0 \to \frac\pi2$ |
+    | $y \geq 0$ | $0 \to \pi$ |
+    | $x \geq 0$ | $-\frac\pi2 \to \frac\pi2$ |
+    | disque entier | $0 \to 2\pi$ |
+    | au-dessus de $y = x$ et $y = -x$ | $\frac\pi4 \to \frac{3\pi}{4}$ |
+    | $x \geq 0$ et $y \geq -x$ | $-\frac\pi4 \to \frac\pi2$ |
+
+### 5. Extrema
+
+!!! piege "Erreurs faites"
+    - Après avoir trouvé les $x$, oublier de **calculer le $y$ correspondant** : avec $y = x^2$, $x = 0 \to (0, 0)$, $x = 1 \to (1, 1)$.
+
+!!! methode "Réflexes"
+    - Système : **isoler** une variable dans une équation, **remplacer** dans l'autre, factoriser.
+    - **Point selle** = point critique qui n'est ni min ni max : ça monte dans une direction, ça descend dans l'autre ($AC - B^2 < 0$).
+    - Hessienne **constante** et définie positive : $f$ convexe, le min est **global**.
+    - Pas global : un chemin vers $-\infty$ ($f(x, 0) = x^3$).
+
+### 6. Optimisation (Lagrange)
+
+!!! piege "Erreurs faites"
+    - Écrire $2\lambda x = 2\lambda y$ alors que les deux valent **des nombres différents** (2 et 1).
+    - Oublier un cas : avec $y = -x$, les points sont $(1, -1)$ et $(-1, 1)$, **pas** $(1, 1)$.
+
+!!! methode "Réflexes"
+    1. **Toujours diviser** l'équation en $x$ par l'équation en $y$ : $\frac{2\lambda x}{2\lambda y} = \frac21 \Rightarrow x = 2y$.
+    2. Avant de diviser, vérifier que le dénominateur n'est pas nul (sinon traiter ce cas à part).
+    3. Pour **chaque cas**, recalculer le $y$ qui va avec chaque $x$.
+    4. **Tableau des valeurs** : la plus grande = max, la plus petite = min (contrainte fermée bornée).
 
 ## Chapitre 1 — Domaines et courbes de niveau
 
@@ -154,6 +245,38 @@ graph TD
 --8<-- "docs/maths/fonctions-plusieurs-variables/fiches/_schemas/lagrange.svg"
 
 --8<-- "docs/maths/fonctions-plusieurs-variables/fiches/_schemas/compact.svg"
+
+!!! example "Substitution"
+    $f = xy$ avec $x + y = 4$ : $y = 4 - x$, $f = 4x - x^2$, $f' = 4 - 2x = 0$, $x = y = 2$. Parabole vers le bas : **max 4**.
+
+!!! example "Lagrange, valeurs différentes"
+    $f = 2x + y$ sur $x^2 + y^2 = 5$.
+
+    - $2 = 2\lambda x$ et $1 = 2\lambda y$. On divise : $\frac xy = 2$, donc $x = 2y$.
+    - $4y^2 + y^2 = 5$ : $y = \pm1$. Candidats $(2, 1)$ et $(-2, -1)$.
+    - $f(2, 1) = 5$ : **max** ; $f(-2, -1) = -5$ : **min**.
+
+!!! example "Domaine plein : le disque"
+    $f = x^2 + y^2 - 2x$ sur $x^2 + y^2 \leq 4$.
+
+    - **Intérieur** : $f_x = 2x - 2 = 0$, $f_y = 2y = 0$ : $(1, 0)$, bien à l'intérieur ($1 < 4$). $f(1, 0) = -1$.
+    - **Bord** $x^2 + y^2 = 4$ : on **remplace** $x^2 + y^2$ par 4, $f = 4 - 2x$ avec $x \in [-2, 2]$.
+      Décroissante : $x = 2$ donne $f(2, 0) = 0$, $x = -2$ donne $f(-2, 0) = 8$.
+    - **Tableau** : $-1$, $0$, $8$. **Min $-1$ en $(1, 0)$**, **max $8$ en $(-2, 0)$**.
+
+    Astuce : sur un bord en cercle, si $f$ contient $x^2 + y^2$, on le remplace directement par $R^2$.
+
+!!! example "Domaine plein : le carré"
+    $f = x^2 - 2x + y^2 - 2y$ sur $[0, 3]^2$.
+
+    | Candidat | Où | $f$ |
+    |----------|----|-----|
+    | $(1, 1)$ | intérieur ($\nabla f = 0$) | $-2$ |
+    | $(0, 1)$, $(1, 0)$ | bords $x = 0$, $y = 0$ | $-1$ |
+    | $(3, 1)$, $(1, 3)$ | bords $x = 3$, $y = 3$ | $2$ |
+    | $(0, 0)$, $(3, 0)$, $(0, 3)$, $(3, 3)$ | coins | $0$, $3$, $3$, $6$ |
+
+    **Min $-2$ en $(1, 1)$**, **max $6$ en $(3, 3)$**.
 
 !!! example "Exemple type (rédaction DE)"
     Extrema de $f = xy$ sur $x^2 + y^2 = 2$.
