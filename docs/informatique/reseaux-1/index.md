@@ -61,7 +61,7 @@ réellement sur le réseau** (Wireshark) et **le construire** (Packet Tracer).
 | 2. Adressage IP et subnetting | [:material-book-open-variant:](cours/chapitre-2-adressage-ip.md) | [Devoir](td/devoir-maison-calcul-ip.md) · [TP 3.1](td/tp-3-1-plan-adressage.md) | [:material-card-text:](fiches/fiche-adressage.md) |
 | 3. Le routage | [:material-book-open-variant:](cours/chapitre-3-routage.md) | [TP 3.2](td/tp-3-2-construire-plan.md) | [:material-card-text:](fiches/fiche-routage.md) |
 | 4. Les services réseau | [:material-book-open-variant:](cours/chapitre-4-services.md) | | [:material-card-text:](fiches/fiche-services.md) |
-| Synthèse | | | [Fiche CE / DE](fiches/fiche-de.md) |
+| Synthèse | | | [Fiche DE — l’essentiel](fiches/fiche-essentielle-de.md) · [Fiche CE / DE](fiches/fiche-de.md) |
 
 ## Infos pratiques
 

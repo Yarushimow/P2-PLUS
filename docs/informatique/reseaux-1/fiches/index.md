@@ -2,6 +2,7 @@
 
 | Fiche | À savoir refaire les yeux fermés |
 |-------|----------------------------------|
+| [**Fiche DE — l’essentiel**](fiche-essentielle-de.md) | Le minimum à maîtriser pour le DE : méthodes, rôles, routage, relevés, dépannage |
 | [**Fiche CE / DE — tout le module**](fiche-de.md) | Les 8 réflexes, les questions qui tombent, les calculs types |
 | [Fondamentaux et modèles réseau](fiche-modeles.md) | OSI / TCP/IP, PDU, hub vs switch, table MAC, ARP, câbles, propagation |
 | [Adressage IP et VLSM](fiche-adressage.md) | Méthode du pas, $2^n - 2$, découpage, VLSM aligné, 5 contrôles |
