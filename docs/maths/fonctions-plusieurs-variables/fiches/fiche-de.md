@@ -7,7 +7,7 @@ description: "Fiche DE de Fonctions de plusieurs variables : points faibles pers
 
 DE du **vendredi 18 décembre**, 1 h 50. Programme : **chapitres 1 à 7**.
 
-**Avant le DE** : relire d'abord [Mes points faibles](#mes-points-faibles-a-relire-en-premier), puis les tableaux des chapitres 4 et 7.
+**Avant le DE** : relire d'abord [Mes points faibles](#mes-points-faibles-a-relire-en-premier), puis [Ce qui tombe au DE](#ce-qui-tombe-au-de-analyse-des-annales-2021-2026) et [À maîtriser en plus](#a-maitriser-en-plus-pas-encore-travaille) (environ 15 points sur 20 dans les deux derniers DE).
 
 !!! abstract "Le principe"
     En FDPV, on ne réfléchit pas longtemps : on **reconnaît la situation**, puis on applique la méthode.
@@ -101,6 +101,100 @@ des fins de calcul et des cas oubliés**. Aller toujours **jusqu'au résultat fi
     2. Avant de diviser, vérifier que le dénominateur n'est pas nul (sinon traiter ce cas à part).
     3. Pour **chaque cas**, recalculer le $y$ qui va avec chaque $x$.
     4. **Tableau des valeurs** : la plus grande = max, la plus petite = min (contrainte fermée bornée).
+
+## Ce qui tombe au DE (analyse des annales 2021 → 2026)
+
+Les DE 2024-2025 et 2025-2026 ont **exactement la même structure** : c'est le format le plus probable.
+
+| Exercice | Points | Contenu | Annales |
+|----------|:------:|---------|---------|
+| 1 | 5-6 | Extrema d'un polynôme de degré 4, **avec un point où $AC - B^2 = 0$** | $x^4 + xy^2 - x^2$ (2025-26), $x^4 - 2x^2y^2 + 2y^2$ (2024-25), $x^2y^2 - x^2 - y^2$ (2021-22) |
+| 2 | 3 | Matrices « hessiennes ? convexe ? » **ou** dérivées lourdes | hessiennes $3\times3$, $5\times5$ (2024-25) ; $f_{xx}$… de $e^{-(x^2 + y^2)}$ (2025-26) |
+| 3 | 5-6 | Contrainte **linéaire**, « sans le Lagrangien » **puis** « avec » | $xy$ sur $y - 2x = 4$ (2024-25) ; $x^4 + y^4$ sur $x + y = 0$ puis $x + y = 1$ (2025-26) |
+| 4 | 6-7 | **Intégrale triple appliquée** + limite quand un paramètre $\to\infty$ | électron en sphériques (2025-26), trompette de Torricelli en cylindriques (2024-25) |
+| Bonus | 3-5 | $n$ variables ou volume « culture » | Viviani (2023-24), $\sum x_k^2 + (\sum x_k)^2 - \sum x_k$ (2025-26) |
+
+Plus anciens (2021-2024) : vrai / faux de cours, gradient lu sur des lignes de niveau, EDP par changement de variables, limite, intégrales doubles en polaires.
+
+## À maîtriser en plus (pas encore travaillé)
+
+### 1. Extrema quand $AC - B^2 = 0$ (chaque année)
+
+!!! methode "Méthode"
+    Le test ne conclut pas : on étudie le **signe de $f(a + h, b + k) - f(a, b)$** près du point.
+
+    1. Essayer les **axes** : $f(x, 0)$, $f(0, y)$.
+    2. Essayer une **courbe** qui annule un terme gênant ($y = x$, $y = -x$, $x = y^2$…).
+    3. **Deux signes différents** → point selle. **Signe constant** (par exemple une somme de carrés) → extremum.
+
+!!! example "DE 2025-26 : $f = x^4 + xy^2 - x^2$"
+    - $f_y = 2xy = 0$ : $x = 0$ **ou** $y = 0$. $x = 0$ donne $y = 0$ ; $y = 0$ donne $4x^3 - 2x = 0$, $x \in \{0, \pm\frac{1}{\sqrt2}\}$.
+    - $A = 12x^2 - 2$, $B = 2y$, $C = 2x$.
+    - $\big(\frac{1}{\sqrt2}, 0\big)$ : $A = 4$, $C = \sqrt2$, $\det > 0$ : **min local**, $f = -\frac14$. $\big(-\frac{1}{\sqrt2}, 0\big)$ : $C = -\sqrt2$, $\det < 0$ : **selle**.
+    - $(0, 0)$ : $A = -2$, $B = C = 0$, $\det = 0$. Sur $y = 0$ : $x^4 - x^2 < 0$ près de 0. Sur $x = y^2$ : $y^8 > 0$. **Selle.**
+
+### 2. Contrainte linéaire : sans puis avec Lagrangien (chaque année)
+
+!!! piege "Une droite n'est pas bornée"
+    On ne peut **pas** « comparer les valeurs » comme sur un cercle. On classe **avec la substitution** : étude de $g(x) = f(x, y(x))$, signe de $g''$ ou de $g(x) - g(x_0)$.
+
+!!! example "DE 2024-25 : $f = xy$ sur $y - 2x = 4$"
+    - **Sans** : $y = 2x + 4$, $g(x) = 2x^2 + 4x$, $g' = 4x + 4 = 0$, $x = -1$, $y = 2$. $g'' = 4 > 0$ : **minimum $-2$** en $(-1, 2)$, pas de maximum.
+    - **Avec** : $L = xy - \lambda(y - 2x - 4)$. $L_x = y + 2\lambda = 0$, $L_y = x - \lambda = 0$ : $y = -2x$, puis $-4x = 4$ : même point $(-1, 2)$. Nature : celle trouvée par substitution.
+
+!!! example "DE 2025-26 : $f = x^4 + y^4$"
+    - $x + y = 0$ : $g = 2x^4 \geq 0 = g(0)$ : **minimum global 0** en $(0, 0)$ ($g''(0) = 0$, on conclut avec le signe).
+    - Lagrange : $4x^3 = \lambda$ et $4y^3 = \lambda$ : $x^3 = y^3$ donc $x = y$.
+    - $x + y = 1$ : $x = y = \frac12$, $f = \frac18$. $g = x^4 + (1 - x)^4$, $g'' = 12x^2 + 12(1 - x)^2 > 0$ : **minimum global $\frac18$**.
+
+### 3. Intégrales triples appliquées (6-7 points)
+
+!!! methode "Sphériques"
+    $x = r\sin\varphi\cos\theta$, $y = r\sin\varphi\sin\theta$, $z = r\cos\varphi$, **$dx\,dy\,dz = r^2\sin\varphi\,dr\,d\varphi\,d\theta$**,
+    $\theta \in [0, 2\pi]$, $\varphi \in [0, \pi]$. Si $f$ ne dépend que de $r$ : $\iiint = 4\pi\int r^2 f(r)\,dr$.
+
+!!! example "DE 2025-26 : électron"
+    $\psi^2 = \frac{e^{-2r/a}}{\pi a^3}$ sur la boule de rayon $K$ :
+    $P_K = \frac{4}{a^3}\int_0^K r^2 e^{-2r/a}\,dr$ (**intégration par parties deux fois**).
+    $\int_0^{+\infty} r^2 e^{-cr}\,dr = \frac{2}{c^3}$, avec $c = \frac2a$ : $\frac{a^3}{4}$. Donc **$P_K \to 1$** : l'électron est forcément quelque part dans l'espace.
+
+!!! methode "Intégration par parties"
+    $\int u v' = [uv] - \int u' v$. Avec $u = r^2$ puis $u = r$ et $v' = e^{-cr}$ :
+    $\int r^2 e^{-cr}\,dr = -e^{-cr}\Big(\frac{r^2}{c} + \frac{2r}{c^2} + \frac{2}{c^3}\Big)$.
+
+!!! example "DE 2024-25 : Torricelli (cylindriques)"
+    Rayon $\frac1z$ pour $z \in [1, M]$ : $V(M) = \int_1^M \pi\frac{1}{z^2}\,dz = \pi\big(1 - \frac1M\big) \to \pi$ (volume fini).
+    Aire : $P(z) = \frac{2\pi}{z}$, $A(M) = 2\pi\ln M \to +\infty$ (aire infinie). Paradoxe : on remplit la trompette avec une quantité finie de peinture, mais on ne peut pas la peindre.
+
+!!! tip "Symétrie (2021, 2022, 2023)"
+    $xyz$, $\frac{xyz}{x^2 + y^2 + z^2}$, $xyz^2$ sur une boule ou une demi-boule symétrique : intégrande **impaire** en une variable dont le domaine est symétrique → **0**, sans calcul.
+
+### 4. « Ces matrices peuvent-elles être des hessiennes ? »
+
+!!! methode "Méthode (DE 2024-25)"
+    1. **Symétrique ?** Sinon : pas une hessienne (Schwarz). Exemple : la $5\times5$ du DE 2024-25 a $155$ en position $(1, 4)$ et $15$ en $(4, 1)$.
+    2. Un **0 sur la diagonale** avec un terme non nul sur sa ligne : le mineur $\begin{vmatrix} 0 & b \\ b & c\end{vmatrix} = -b^2 < 0$ → **indéfinie**, ni convexe ni concave.
+    3. $\begin{pmatrix} 0 & 0 \\ 0 & 1\end{pmatrix}$ : mineurs $0$, $1$, $0$ tous $\geq 0$ → SDP → **convexe** (pas concave).
+    4. « Domaine où $f$ est convexe » : $f = x^2 + y^2 + x^3$, $H = \begin{pmatrix} 2 + 6x & 0 \\ 0 & 2\end{pmatrix}$ SDP $\iff x \geq -\frac13$.
+
+### 5. Vrai / faux et cours
+
+| Affirmation | Réponse |
+|-------------|---------|
+| Dérivées partielles en un point ⇒ continue | **Faux** ($\frac{2xy}{x^2 + y^2}$) |
+| Continue ⇒ dérivées partielles | **Faux** ($\lvert x\rvert$) |
+| Dérivées partielles ⇒ différentiable | **Faux** ; il faut $C^1$ |
+| Convexe ⇒ admet un minimum | **Faux** ($e^x$) |
+| Extremum local (intérieur, $f$ différentiable) ⇒ point critique | **Vrai** ; la réciproque est fausse (point selle) |
+| Schwarz | $f$ de classe $C^2$ ⇒ $f_{xy} = f_{yx}$ |
+| Minimum local en $A$ | Il existe une boule $B$ autour de $A$ telle que $f(M) \geq f(A)$ pour tout $M \in B$ |
+
+### 6. Gradient sur un dessin de lignes de niveau
+
+- $\nabla f$ est **perpendiculaire** à la ligne de niveau et pointe vers les valeurs **croissantes**.
+- Signe des composantes : $f$ augmente vers la droite → $f_x > 0$ ; vers le haut → $f_y > 0$.
+- Descente la plus raide : **$-\nabla f$**. Skis à l'horizontale : le long de la ligne de niveau, $\perp \nabla f$.
+- Points critiques sur un dessin : centres de cercles concentriques (extremum), croisement de lignes (selle).
 
 ## Chapitre 1 — Domaines et courbes de niveau
 
