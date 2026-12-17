@@ -25,6 +25,85 @@ Les formulaires complets sont dans le [formulaire](formulaire.md). Ici, on expli
 
 ---
 
+## Mes points faibles (à relire en premier)
+
+D'après les erreurs faites pendant les révisions : **la plupart viennent du début de l'exercice** (poser $X$, lire « avant / après », reconnaître la loi), **pas des calculs**. Prendre 2 minutes par exercice pour bien poser les choses.
+
+### 1. Poser les variables : « $X$ compte quoi ? »
+
+!!! piege "Erreurs faites"
+    - Disques durs : « $X$ = nombre de disques, $Y$ = nombre d'années ». **Faux** : les variables étaient les **durées de vie** $D_1$ et $D_2$. « 1 an » n'est pas une variable, c'est un **seuil**.
+    - Péage : loi du **numéro de guichet** (uniforme sur $\{1, \dots, n\}$). **Faux** : $X_k$ = le **nombre de voitures** au guichet $k$, qui va de 0 à $N$.
+    - Dé, $X = 1$ si pair : hésitation entre $\{1, \dots, 6\}$ ($\Omega$, ce qui se passe) et $\{0, 1\}$ ($X(\Omega)$, les valeurs de $X$).
+
+!!! methode "Réflexe avant tout calcul"
+    1. Écrire en toutes lettres : « $X$ = **le nombre de** … » ou « $X$ = **la durée de** … ».
+    2. Écrire : « $X$ prend les valeurs … ».
+    3. Repérer les **nombres fixés** de l'énoncé (seuils, $n$, $r$) : ce ne sont **pas** des variables.
+
+### 2. Gauche ou droite ?
+
+!!! piege "Erreurs faites"
+    - Notes $\mathcal N(10, 4)$, « **moins** de 14 » → écrit $1 - \Phi(1)$. **Faux** : à gauche, c'est $\Phi(1) = 0{,}841$. (Vérif : 14 est au-dessus de la moyenne, donc **plus** de 50 %.)
+    - Disques durs : formule du jeu vidéo recopiée ($1 - e^{-\dots}$, à gauche), alors que « **survivre** plus d'1 an » est **à droite** ($e^{-\lambda}$).
+    - Confusion entre le « $1 -$ » de $F(x) = 1 - e^{-\lambda x}$ (il fait partie de la formule de gauche) et le « $1 -$ » de « à droite ».
+
+!!! methode "Réflexe pour chaque évènement"
+    | Je lis… | Côté | Exponentielle | Normale |
+    |---|---|---|---|
+    | « moins de », « avant », « inférieur » | **gauche** | $1 - e^{-\lambda x}$ | $\Phi(z)$ |
+    | « plus de », « après », « survivre », « dépasser » | **droite** | $e^{-\lambda x}$ | $1 - \Phi(z)$ |
+
+    Écrire « avant ou après $x$ ? → gauche ou droite ? » sur le brouillon, **puis** la formule. Et **ne jamais recopier** la formule de l'exercice précédent.
+
+### 3. Reconnaître la loi et ses deux paramètres
+
+!!! piege "Erreurs faites"
+    - Images saccadées : « on n'a pas le nombre d'essais ni de succès ». Si : **les essais = les $g$ images**, **le succès = « saccadée »**, proba $p$. Donc $\mathcal B(g, p)$.
+    - « Binomiale $n = 20$ » sans le $p$ → il fallait $\mathcal B(20, \frac14)$.
+    - Lancer jusqu'à **deux** 6 → écrit $\mathcal{BN}(6, \dots)$. Il fallait $\mathcal{BN}(2, \frac16)$ : $r$ = **nombre de succès voulus**, le 6 est la face qui compte comme succès.
+    - Redémarrage → écrit $\mathcal{BN}(r, f)$. $f$ (images par seconde) n'est **pas une proba** ; il fallait $\mathcal{BN}(3, r)$.
+
+!!! methode "Les 4 questions à se poser"
+    1. **Qui sont les essais ?** (les images, les conducteurs, les lancers…) **Combien ?**
+    2. **Qu'est-ce que je compte ?** C'est le « succès », même si c'est une mauvaise chose (panne, bug).
+    3. **Quelle est la proba d'un succès ?**
+    4. Le nombre d'essais est **fixé** → binomiale. Le nombre de **succès** est fixé → binomiale négative. Pas d'essais, juste un nombre d'évènements sur une durée → Poisson.
+
+    Puis écrire la loi avec **ses deux paramètres** : un **nombre** ($n$ ou $r$) et une **proba** $p$.
+
+### 4. Ne jamais supposer l'indépendance
+
+!!! piege "Erreur faite"
+    $E(X_A X_B) = P(A)\,P(B)$. **Faux** : c'est $P(A \cap B)$. Le produit n'est permis **que si l'énoncé dit « indépendants »**, et il faut l'écrire : « d'après l'énoncé, … indépendants, donc … ».
+
+### 5. Erreurs de calcul et de lecture
+
+| Erreur faite | Ce qu'il fallait |
+|---|---|
+| Uniforme sur $[2, 6]$ : $f(x) = \frac x4$ | $f(x) = \frac14$, une **constante** (c'est $F(x) = \frac{x - 2}{4}$ qui dépend de $x$) |
+| $P(X > 4) = e^{-x/2}$, laissé avec $x$ | **remplacer $x$ par le seuil** : $e^{-4/2} = e^{-2} \approx 0{,}135$ |
+| $\int_{-\infty}^1 \frac x2\,dx$ avec $f = \frac x2$ sur $[0, 2]$ | **intégrer seulement là où $f \ne 0$** : $\int_0^1 \frac x2\,dx = \frac14$ |
+| $P(S = 1) = g\,(1-p)^{g-1}$ | ne pas perdre le $p$ : $g\,\mathbf{p}\,(1-p)^{g-1}$ |
+| $E(N) = 1 \times P(A_1) + 2 \times P(A_2) + \dots$ | le $k$ de $\sum k\,P(N = k)$, ce sont les **valeurs** de $N$, pas les numéros des évènements. Avec des indicatrices : $E(N) = P(A_1) + P(A_2) + P(A_3)$ |
+| Système $\mu, \sigma$ avec une seule équation | utiliser **les deux** équations, puis les **soustraire** |
+| $\Phi(-1)$ : « on remet en positif » | c'est la **symétrie** : $\Phi(-1) = 1 - \Phi(1)$ |
+
+### 6. Habitudes de copie
+
+- **Aller jusqu'au nombre final** : E, V, Cov… ne pas s'arrêter à la formule (c'est noté, et ça resert à la question suivante).
+- **Répondre à toutes les sous-questions** : oublis de $F(0)$, de la conclusion « indépendantes ou non », d'une 3ᵉ question. À la fin de chaque exercice, **relire l'énoncé et cocher chaque question**.
+- **Rédaction précise** :
+    - « $E(X) = \frac1\lambda = 2$, donc $\lambda = \frac12$ » (et pas « $\lambda = 2$ donc $\lambda = \frac12$ ») ;
+    - « $P(D_1 > 1)$ » (une **durée** est > 1) et pas « $P(A > 1)$ » ($A$ est un évènement) ;
+    - parenthèses : $\frac{(180 - \mu)}{\sigma}$, pas $180 - \mu/\sigma$.
+
+### Ce qui est acquis ✅
+
+La méthode « contraire → indépendance → produit », les primitives et les intégrales (trouver $c$, $F(x)$, $P(X < Y)$), les tableaux à double entrée (marges, « case ÷ marge », $E(XY)$, covariance), la démonstration avec les indicatrices, le centrage-réduction, $V(aX + b) = a^2V(X)$ et le transfert.
+
+---
+
 ## Chapitre 1 — Espace probabilisé
 
 **L'idée** : on décrit une expérience aléatoire avec trois choses.
@@ -145,6 +224,37 @@ $\operatorname{Cov} > 0$ : ils montent ensemble. $\operatorname{Cov} < 0$ : sens
 | $\operatorname{Cov} \ne 0 \Rightarrow$ **pas** indépendantes | c'est le sens qui permet de conclure |
 | $\operatorname{Cov}(aX + bY, Z) = a\operatorname{Cov}(X, Z) + b\operatorname{Cov}(Y, Z)$, $\operatorname{Cov}(X, X) = V(X)$, $\operatorname{Cov}(X, c) = 0$ | se développe comme un produit |
 | Indicatrices : $E(\mathbb 1_A) = P(A)$, $E(\mathbb 1_A \mathbb 1_B) = P(A \cap B)$ | $\mathbb 1_A \mathbb 1_B = 1$ seulement si $A$ **et** $B$ |
+
+### Les indicatrices en détail
+
+!!! analogie "Une lampe attachée à un évènement"
+    $\mathbb 1_A$ **s'allume** (vaut 1) si $A$ se réalise, et **reste éteinte** (vaut 0) sinon.
+
+| Ce qu'on veut | Résultat | Pourquoi |
+|---|---|---|
+| Loi de $\mathbb 1_A$ | Bernoulli de paramètre $P(A)$ | elle ne vaut que 0 ou 1 |
+| $E(\mathbb 1_A)$ | $P(A)$ | $0 \times (1 - P(A)) + 1 \times P(A)$ : l'espérance d'une lampe = la proba qu'elle s'allume |
+| $V(\mathbb 1_A)$ | $P(A)\,(1 - P(A))$ | variance d'une Bernoulli |
+| $\mathbb 1_A^2$ | $\mathbb 1_A$ | $0^2 = 0$ et $1^2 = 1$ |
+| $\mathbb 1_A \times \mathbb 1_B$ | $\mathbb 1_{A \cap B}$ | vaut 1 **seulement si les deux** lampes sont allumées |
+| $E(\mathbb 1_A \mathbb 1_B)$ | $P(A \cap B)$ | $= P(A)P(B)$ **seulement si** $A$ et $B$ sont indépendants |
+| $\operatorname{Cov}(\mathbb 1_A, \mathbb 1_B)$ | $P(A \cap B) - P(A)P(B)$ | formule $E(XY) - E(X)E(Y)$ |
+
+**À quoi ça sert : compter.** Additionner des lampes donne le **nombre** de lampes allumées, donc le nombre d'évènements réalisés :
+$N = \mathbb 1_{A_1} + \mathbb 1_{A_2} + \mathbb 1_{A_3}$ = nombre de partiels validés. Par exemple, valider le 1 et le 3 mais rater le 2 donne $N = 1 + 0 + 1 = 2$.
+
+!!! methode "Calculer avec $N$ = somme d'indicatrices"
+    - $E(N) = P(A_1) + P(A_2) + P(A_3)$ : par **linéarité**, toujours vrai, **même sans indépendance**, et sans chercher la loi de $N$.
+    - $V(N) = \sum P(A_i)(1 - P(A_i))$ **si** les $A_i$ sont indépendants. Sinon, on ajoute $2\operatorname{Cov}$ pour chaque paire.
+    - $P(N = 0) = P(\overline{A_1} \cap \overline{A_2} \cap \overline{A_3})$ : aucune lampe allumée (produit des $1 - P(A_i)$ si indépendants).
+    - Si les $n$ évènements sont **indépendants** et ont **tous la même proba $p$** : $N \sim \mathcal B(n, p)$ et $E(N) = np$. La binomiale, c'est compter des lampes identiques.
+
+!!! example "Exemple : 3 partiels indépendants, $P(A_1) = 0{,}6$, $P(A_2) = 0{,}5$, $P(A_3) = 0{,}8$"
+    - $E(N) = 0{,}6 + 0{,}5 + 0{,}8 = 1{,}9$. **Pas une binomiale** (probas différentes), donc pas de « $np$ ».
+    - $V(N) = 0{,}6 \times 0{,}4 + 0{,}5 \times 0{,}5 + 0{,}8 \times 0{,}2 = 0{,}65$.
+    - $P(N = 0) = 0{,}4 \times 0{,}5 \times 0{,}2 = 0{,}04$.
+    - $E(\mathbb 1_{A_1}\mathbb 1_{A_2}) = P(A_1 \cap A_2) = 0{,}6 \times 0{,}5 = 0{,}3$ (indépendants).
+    - Vérif par la loi de $N$ (long, à éviter) : $P(N = 1) = 0{,}26$, $P(N = 2) = 0{,}46$, $P(N = 3) = 0{,}24$, donc $E(N) = 0{,}26 + 2 \times 0{,}46 + 3 \times 0{,}24 = 1{,}9$ ✓.
 
 ### Lois usuelles discrètes
 
