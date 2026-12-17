@@ -308,6 +308,54 @@ C'est le tableau du chapitre 3 en continu : la **densité conjointe** $f(x, y)$ 
     - Logique : la 1ʳᵉ personne répond en 15 min en moyenne, la 2ᵉ en 30 min.
     - $P(|X - Y| < 5)$ : la zone est une bande $x - 5 < y < x + 5$ ; on découpe $x \in [0, 5]$ ($y$ de 0 à $x + 5$) et $x > 5$ ($y$ de $x - 5$ à $x + 5$).
 
+### Indépendantes ou pas ? Ce qu'il faut écrire
+
+!!! methode "Cas 1 : l'énoncé dit qu'elles sont indépendantes (le plus fréquent)"
+    On ne démontre rien, on **cite l'énoncé** et on utilise la conséquence :
+
+    > « D'après l'énoncé, $X$ et $Y$ sont **indépendantes**, donc $f_{X,Y}(x, y) = f_X(x) \times f_Y(y)$. »
+
+    En discret : « … donc $P(X = i, Y = j) = P(X = i)\,P(Y = j)$ ». Pour des évènements : « … donc $P(A \cap B) = P(A)\,P(B)$ ».
+    Les mots à repérer : « **indépendants** », « **indépendamment** des autres », « tirages **avec remise** ».
+
+!!! methode "Cas 2 : on te demande de prouver qu'elles sont indépendantes"
+    - **Discret** : calculer les marges, puis vérifier que **chaque case** vaut le produit de ses marges : $P(X = i, Y = j) = P(X = i)\,P(Y = j)$ **pour tous** $i, j$.
+    - **Continu** : calculer $f_X$ et $f_Y$ (en intégrant $f_{X,Y}$), puis vérifier que $f_{X,Y}(x, y) = f_X(x)\,f_Y(y)$ **pour tous** $x, y$.
+    - Conclusion à écrire : « $f_{X,Y} = f_X \times f_Y$ pour tous $(x, y)$, donc $X$ et $Y$ sont indépendantes. »
+
+!!! methode "Cas 3 : prouver qu'elles ne sont PAS indépendantes (un seul contre-exemple suffit)"
+    - **Une case** (discret) ou **un point** (continu) où le produit des marges ne marche pas.
+    - Ou bien $\operatorname{Cov}(X, Y) \ne 0$ (puisque indépendantes $\Rightarrow$ Cov $= 0$).
+    - Ou bien le **support n'est pas un rectangle** (triangle, disque…) : il existe un point où $f_X(x) > 0$ et $f_Y(y) > 0$ mais $f_{X,Y}(x, y) = 0$, donc le produit ne peut pas être égal.
+
+!!! piege "$\operatorname{Cov} = 0$ ne suffit pas pour dire « indépendantes »"
+    Pour **prouver** l'indépendance, il faut le produit **partout**. Une covariance nulle ne permet de rien conclure.
+
+### Quand $X$ et $Y$ ne sont pas indépendantes
+
+On ne peut **plus** multiplier les densités : l'énoncé **donne directement** $f_{X,Y}(x, y)$ (ou le tableau en discret), et on travaille avec. La méthode des probas reste la même (zone, bornes, intégrale double), mais on intègre **la densité donnée**.
+
+!!! example "Exemple 1 : densité uniforme sur un triangle"
+    $f(x, y) = 2$ si $0 \le x \le y \le 1$, 0 sinon. (Aire du triangle $\frac12$, hauteur 2, donc volume 1 ✓.)
+
+    - **Marges** (on intègre l'autre variable **dans les limites du triangle**) :
+      $f_X(x) = \int_x^1 2\,dy = 2(1 - x)$ sur $[0, 1]$ ; $\quad f_Y(y) = \int_0^y 2\,dx = 2y$ sur $[0, 1]$.
+    - **Pas indépendantes** : au point $(0{,}9\,;\,0{,}1)$, $f(x, y) = 0$ (hors du triangle) alors que $f_X(0{,}9) \times f_Y(0{,}1) = 0{,}2 \times 0{,}2 \ne 0$.
+      En clair : si $Y$ est petit, $X$ est forcément encore plus petit, donc $Y$ renseigne sur $X$.
+    - **Covariance** : $E(X) = \int_0^1 x \cdot 2(1 - x)\,dx = \frac13$, $E(Y) = \int_0^1 y \cdot 2y\,dy = \frac23$,
+      $E(XY) = \int_0^1 \int_0^y 2xy\,dx\,dy = \int_0^1 y^3\,dy = \frac14$, donc $\operatorname{Cov} = \frac14 - \frac29 = \frac1{36} > 0$.
+
+!!! example "Exemple 2 : support rectangle, mais densité qui ne se sépare pas"
+    $f(x, y) = x + y$ sur $[0, 1]^2$, 0 sinon.
+
+    - $f_X(x) = \int_0^1 (x + y)\,dy = x + \frac12$, et de même $f_Y(y) = y + \frac12$.
+    - $f_X(x)\,f_Y(y) = \left(x + \frac12\right)\left(y + \frac12\right) \ne x + y$. Par exemple en $(0, 0)$ : $\frac14 \ne 0$. **Pas indépendantes.**
+    - Une proba, par exemple $P(X \le \frac12, Y \le \frac12) = \int_0^{1/2}\int_0^{1/2} (x + y)\,dx\,dy = \frac18$.
+
+!!! tip "Le test rapide pour deviner"
+    Indépendantes $\Rightarrow$ le support est un **rectangle** **et** $f_{X,Y}$ s'écrit (morceau en $x$) × (morceau en $y$), comme $\frac1{450}e^{-x/15}e^{-y/30}$.
+    Un triangle, un disque, ou un $x + y$ qui ne se sépare pas : **pas indépendantes**. Au DE, on le **prouve** ensuite avec un point ou la covariance.
+
 ### Moyenne empirique et TCL (vus dans le projet)
 
 $X_1, \dots, X_n$ indépendantes, même loi ($\mu$, $\sigma$), $M_n = \frac{X_1 + \dots + X_n}{n}$ :
@@ -398,7 +446,7 @@ $X \sim \mathcal N(\mu, \sigma)$. Données : $\Phi(0{,}2) \approx 0{,}579$, $\Ph
 ## Check-list des pièges
 
 - [ ] « Au moins un » → $1 - P(\text{aucun})$.
-- [ ] $P(A \cap B) = P(A)P(B)$ **seulement** si indépendants.
+- [ ] $P(A \cap B) = P(A)P(B)$ **seulement** si indépendants. Indépendance donnée → la citer (« d'après l'énoncé… »). Pas indépendantes → on utilise la densité ou le tableau **donnés**, on ne multiplie pas.
 - [ ] Conditionnel = case ÷ marge de **ce qu'on sait** (après la barre).
 - [ ] $V(aX + b) = a^2 V(X)$, pas $aV(X) + b$.
 - [ ] $\operatorname{Cov} = 0$ ne prouve pas l'indépendance ; $\operatorname{Cov} \ne 0$ prouve la dépendance.
