@@ -181,6 +181,31 @@ Plus anciens (2021-2024) : vrai / faux de cours, gradient lu sur des lignes de n
 3. **Coins**.
 4. **Tableau** : max global et min global (fermé borné).
 
+### Signe d'une matrice $2\times2$ : SDP, SDN, définie, indéfinie
+
+$H = \begin{pmatrix} A & B \\ B & C\end{pmatrix}$, $\det H = AC - B^2$. **Aucune condition sur $B$ seul** : $B$ n'intervient que dans le déterminant.
+
+| Nature | Conditions | Lien extrema / convexité |
+|--------|------------|--------------------------|
+| **Définie positive** | $A > 0$ et $\det > 0$ (alors $C > 0$ aussi) | Point critique : **minimum local** |
+| **Définie négative** | $A < 0$ et $\det > 0$ (alors $C < 0$ aussi) | **Maximum local** |
+| **Indéfinie** | $\det < 0$ (ou $A$ et $C$ de signes opposés) | **Point selle** ; $f$ ni convexe ni concave |
+| **SDP** (semi-définie positive) | $A \geq 0$ **et** $C \geq 0$ **et** $\det \geq 0$ (les trois) | Partout : $f$ **convexe** |
+| **SDN** (semi-définie négative) | $A \leq 0$ **et** $C \leq 0$ **et** $\det \geq 0$ | Partout : $f$ **concave** |
+
+!!! example "Exemples"
+    - $\begin{pmatrix} 2 & 1 \\ 1 & 2\end{pmatrix}$ : $A = 2 > 0$, $\det = 3 > 0$ → définie positive.
+    - $\begin{pmatrix} 1 & 2 \\ 2 & 1\end{pmatrix}$ : $\det = -3 < 0$ → indéfinie.
+    - $\begin{pmatrix} 1 & 1 \\ 1 & 1\end{pmatrix}$ : $A = C = 1 \geq 0$, $\det = 0$ → **SDP** (pas définie).
+    - $\begin{pmatrix} 0 & 0 \\ 0 & 1\end{pmatrix}$ : $0, 1, \det = 0$ → **SDP**.
+    - $\begin{pmatrix} 0 & 0 \\ 0 & -1\end{pmatrix}$ : $A = 0$, $C = -1$, $\det = 0$ → **SDN** (piège : $A = 0$ et $\det = 0$ ne suffisent pas, il faut regarder $C$).
+    - $\begin{pmatrix} 0 & 1 \\ 1 & 1\end{pmatrix}$ : $\det = -1 < 0$ → indéfinie.
+
+!!! methode "$3\times3$"
+    - Définie positive : mineurs en coin $\Delta_1 > 0$, $\Delta_2 > 0$, $\Delta_3 > 0$.
+    - Définie négative : $\Delta_1 < 0$, $\Delta_2 > 0$, $\Delta_3 < 0$.
+    - SDP : **tous** les mineurs principaux $\geq 0$ (les 3 termes diagonaux, les 3 déterminants $2\times2$ diagonaux, le $\det$). SDN : diagonaux $\leq 0$, $2\times2$ $\geq 0$, $\det \leq 0$.
+
 ### D. Convexité
 
 | Question | Méthode |
