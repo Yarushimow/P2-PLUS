@@ -390,6 +390,55 @@ graph TD
 
 --8<-- "docs/maths/fonctions-plusieurs-variables/fiches/_schemas/polaires.svg"
 
+### Inverser l'ordre d'intégration (pas à pas)
+
+**Quand ?** Quand la primitive est impossible dans l'ordre donné ($e^{y^2}$, $\sin(x^2)$, $\frac{\sin y}{y}$…), ou dans un QCM « cette intégrale est égale à… ».
+
+**L'idée.** Le domaine ne change pas, on le **découpe autrement** :
+
+- ordre $dy\,dx$ : **tranches verticales** (on fixe $x$, $y$ va de la courbe du **bas** à celle du **haut**) ;
+- ordre $dx\,dy$ : **tranches horizontales** (on fixe $y$, $x$ va de la courbe de **gauche** à celle de **droite**).
+
+!!! methode "Méthode en 4 étapes"
+    1. **Lire** le domaine dans les bornes de départ (extérieure : nombres ; intérieure : fonctions).
+    2. **Dessiner** le domaine : tracer les courbes des bornes, hachurer la zone.
+    3. **Bornes extérieures (nombres)** : le $y$ le plus bas et le $y$ le plus haut du domaine.
+    4. **Bornes intérieures (fonctions de $y$)** : sur une horizontale à hauteur $y$, $x$ va du bord **gauche** au bord **droit**. Écrire chaque bord sous la forme **$x = \dots(y)$** ($y = x \to x = y$ ; $y = x^2 \to x = \pm\sqrt y$).
+
+!!! example "Exemple 1 : $\int_0^1\int_x^1 e^{y^2}\,dy\,dx$"
+    1. Lecture : $0 \leq x \leq 1$ et $x \leq y \leq 1$ (au-dessus de $y = x$, en dessous de $y = 1$).
+    2. Dessin : **triangle** de sommets $(0, 0)$, $(0, 1)$, $(1, 1)$.
+
+        ```
+        y
+        1 ┤■■■■■■■■■
+          │■■■■■■■  /
+          │■■■■■  /
+          │■■■  /   y = x
+          │■  /
+        0 └/──────────┤ x
+          0          1
+        ```
+
+    3. $y$ va de **0** (sommet du bas) à **1** (côté du haut).
+    4. À hauteur $y$ : à gauche l'axe **$x = 0$**, à droite la droite $y = x$, c'est-à-dire **$x = y$**.
+
+    $$\int_0^1\int_x^1 e^{y^2}\,dy\,dx = \int_0^1\int_0^{y} e^{y^2}\,dx\,dy = \int_0^1 y\,e^{y^2}\,dy = \Big[\frac{e^{y^2}}{2}\Big]_0^1 = \frac{e - 1}{2}$$
+
+    L'intégrale en $x$ de $e^{y^2}$ (constante en $x$) fait apparaître le facteur $y$ qui rend la primitive possible.
+
+!!! example "Exemple 2 (QCM DE 2023-24) : $\int_{-2}^{2}\int_{x^2}^{4} f\,dy\,dx$"
+    1. Lecture : $-2 \leq x \leq 2$ et $x^2 \leq y \leq 4$ : entre la parabole (en bas) et la droite $y = 4$ (en haut).
+    2. Dessin : la « coupe » de la parabole, fermée en haut par $y = 4$.
+    3. $y$ va de **0** (sommet de la parabole) à **4**.
+    4. À hauteur $y$ : $y = x^2 \iff x = \pm\sqrt y$. Gauche : **$-\sqrt y$**, droite : **$\sqrt y$**.
+
+    $$\int_{-2}^{2}\int_{x^2}^{4} f\,dy\,dx = \int_0^4\int_{-\sqrt y}^{\sqrt y} f\,dx\,dy \quad \text{(réponse b)}$$
+
+!!! piege "Pièges du QCM"
+    - Des bornes extérieures qui contiennent une variable ($\int_{x^2}^{4}$ dehors) : **toujours faux**.
+    - Garder les mêmes bornes en échangeant seulement $dx$ et $dy$ : faux, sauf pour un **rectangle**.
+
 !!! piege "Les trois erreurs qui coûtent des points"
     1. Oublier le **$r$** (ou le jacobien).
     2. Mettre des bornes variables à l'intégrale **extérieure**.
