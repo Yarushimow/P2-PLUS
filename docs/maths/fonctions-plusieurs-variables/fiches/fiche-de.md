@@ -165,10 +165,23 @@ Plus anciens (2021-2024) : vrai / faux de cours, gradient lu sur des lignes de n
     - **Sans** : $y = 2x + 4$, $g(x) = 2x^2 + 4x$, $g' = 4x + 4 = 0$, $x = -1$, $y = 2$. $g'' = 4 > 0$ : **minimum $-2$** en $(-1, 2)$, pas de maximum.
     - **Avec** : $L = xy - \lambda(y - 2x - 4)$. $L_x = y + 2\lambda = 0$, $L_y = x - \lambda = 0$ : $y = -2x$, puis $-4x = 4$ : même point $(-1, 2)$. Nature : celle trouvée par substitution.
 
-!!! example "DE 2025-26 : $f = x^4 + y^4$"
-    - $x + y = 0$ : $g = 2x^4 \geq 0 = g(0)$ : **minimum global 0** en $(0, 0)$ ($g''(0) = 0$, on conclut avec le signe).
-    - Lagrange : $4x^3 = \lambda$ et $4y^3 = \lambda$ : $x^3 = y^3$ donc $x = y$.
-    - $x + y = 1$ : $x = y = \frac12$, $f = \frac18$. $g = x^4 + (1 - x)^4$, $g'' = 12x^2 + 12(1 - x)^2 > 0$ : **minimum global $\frac18$**.
+!!! example "DE 2025-26 : $f = x^4 + y^4$ sur $x + y = 1$ (rédigé pas à pas)"
+    **Sans Lagrangien (substitution).**
+
+    1. On isole : $y = 1 - x$. On remplace : $g(x) = f(x, 1 - x) = x^4 + (1 - x)^4$.
+    2. $g'(x) = 4x^3 - 4(1 - x)^3$ (dérivée de $(1 - x)^4$ : $4(1 - x)^3 \times (-1)$).
+    3. $g'(x) = 0 \iff x^3 = (1 - x)^3 \iff x = 1 - x \iff x = \frac12$ (la fonction cube est bijective). Donc $y = \frac12$.
+    4. $g''(x) = 12x^2 + 12(1 - x)^2 > 0$ partout : $g$ est **convexe**, donc **minimum global** en $\big(\frac12, \frac12\big)$, de valeur $f = \frac1{16} + \frac1{16} = \frac18$. **Pas de maximum** ($g \to +\infty$).
+
+    **Avec le Lagrangien.**
+
+    1. $L = x^4 + y^4 - \lambda(x + y - 1)$.
+    2. $L_x = 4x^3 - \lambda = 0$, $L_y = 4y^3 - \lambda = 0$, $x + y = 1$.
+    3. On élimine $\lambda$ : $4x^3 = \lambda = 4y^3$, donc $x^3 = y^3$, donc $x = y$.
+    4. Contrainte : $2x = 1$, $x = y = \frac12$. **Même point.**
+    5. La droite n'est **pas bornée** : on ne compare pas des valeurs, on reprend la nature trouvée par substitution (**minimum global $\frac18$**).
+
+    **Même chose sur $x + y = 0$** : $g = x^4 + x^4 = 2x^4$, $g' = 8x^3 = 0$ en $x = 0$. Ici $g''(0) = 0$ ne conclut pas, mais $g(x) = 2x^4 \geq 0 = g(0)$ : **minimum global 0** en $(0, 0)$.
 
 ### 3. Intégrales triples appliquées (6-7 points)
 
