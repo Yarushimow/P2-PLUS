@@ -7,7 +7,7 @@ description: "Fiche DE de Fonctions de plusieurs variables : points faibles pers
 
 DE du **vendredi 18 décembre**, 1 h 50. Programme : **chapitres 1 à 7**.
 
-**Avant le DE** : relire d'abord [Mes points faibles](#mes-points-faibles-a-relire-en-premier), puis [Ce qui tombe au DE](#ce-qui-tombe-au-de-analyse-des-annales-2021-2026) et [À maîtriser en plus](#a-maitriser-en-plus-pas-encore-travaille) (environ 15 points sur 20 dans les deux derniers DE).
+**Avant le DE** : relire d'abord [Mes points faibles](#mes-points-faibles-a-relire-en-premier), puis [Tous les cas : extrema et optimisation](#tous-les-cas-extrema-et-optimisation), [Ce qui tombe au DE](#ce-qui-tombe-au-de-analyse-des-annales-2021-2026) et [À maîtriser en plus](#a-maitriser-en-plus-pas-encore-travaille) (environ 15 points sur 20 dans les deux derniers DE).
 
 !!! abstract "Le principe"
     En FDPV, on ne réfléchit pas longtemps : on **reconnaît la situation**, puis on applique la méthode.
@@ -115,6 +115,81 @@ Les DE 2024-2025 et 2025-2026 ont **exactement la même structure** : c'est le f
 | Bonus | 3-5 | $n$ variables ou volume « culture » | Viviani (2023-24), $\sum x_k^2 + (\sum x_k)^2 - \sum x_k$ (2025-26) |
 
 Plus anciens (2021-2024) : vrai / faux de cours, gradient lu sur des lignes de niveau, EDP par changement de variables, limite, intégrales doubles en polaires.
+
+## Tous les cas : extrema et optimisation
+
+### A. Extrema libres (sans contrainte)
+
+| Situation | Méthode | Conclusion |
+|-----------|---------|------------|
+| Trouver les points critiques | $f_x = 0$ et $f_y = 0$, **factoriser** ; chaque cas d'une équation **remplacé dans l'autre** | Liste des points $(a, b)$ |
+| $AC - B^2 > 0$ et $A > 0$ | Hessienne au point | **Minimum local** |
+| $AC - B^2 > 0$ et $A < 0$ | Hessienne au point | **Maximum local** |
+| $AC - B^2 < 0$ | Hessienne au point | **Point selle** (ni min ni max) |
+| $AC - B^2 = 0$ | **Regrouper** $f(a + h, b + k) - f(a, b)$ en termes de signe connu, sinon **deux chemins** | Signe constant $\geq 0$ : min ; $\leq 0$ : max ; deux signes : selle |
+| 3 variables | Hessienne $3\times3$ : mineurs en coin | $+, +, +$ : min ; $-, +, -$ : max ; sinon selle |
+
+!!! example "Montrer un point selle avec deux chemins"
+    $f = x^2 - y^2$ en $(0, 0)$ : sur $y = 0$, $f = x^2 > 0$ ; sur $x = 0$, $f = -y^2 < 0$. Deux signes : **selle**.
+
+**Le min (ou max) est-il global ?**
+
+| Pour dire… | Méthode | Exemple |
+|------------|---------|---------|
+| **Oui, min global** | $f$ **convexe** (hessienne SDP **partout**) | $x^2 - 4x + y^2$ : $H = \begin{pmatrix} 2 & 0 \\ 0 & 2\end{pmatrix}$ → min global $-4$ en $(2, 0)$ |
+| **Oui, min global** | Écrire $f - f(a, b)$ comme une **somme de carrés** | $x^2 - 4x + y^2 = (x - 2)^2 + y^2 - 4 \geq -4$ |
+| **Oui, max global** | $f$ **concave** (hessienne SDN partout) ou $f(a, b) - f$ = somme de carrés | $4(x^2 + y^2) - (x^2 + y^2)^2 = 4 - (x^2 + y^2 - 2)^2 \leq 4$ |
+| **Non** | Un **chemin** où $f \to -\infty$ (pour un min) ou $+\infty$ (pour un max), ou un point avec une valeur plus petite / plus grande | $x^3 + y^3 - 3xy$ : $f(x, 0) = x^3 \to -\infty$, le min local $-1$ n'est pas global |
+
+### B. Extrema sous contrainte $g(x, y) = 0$
+
+**Étape 1 — trouver les candidats** (deux méthodes, souvent les deux demandées) :
+
+| Méthode | Quand | Comment |
+|---------|-------|---------|
+| **Sans Lagrangien** (substitution) | On peut isoler $y$ (ou $x$) : droite $y = ax + b$, $y = x^2$… | $h(x) = f(x, y(x))$, puis $h'(x) = 0$ |
+| **Lagrangien** | Toujours possible ; obligatoire si on ne peut pas isoler (cercle, ellipse) | $L = f - \lambda g$ ; $f_x = \lambda g_x$, $f_y = \lambda g_y$, $g = 0$ |
+
+!!! methode "Éliminer $\lambda$ (Lagrangien)"
+    1. **Diviser** l'équation en $x$ par l'équation en $y$ : les $\lambda$ disparaissent.
+    2. Avant de diviser : traiter **à part** les cas où un dénominateur est nul ($x = 0$, $y = 0$, $\lambda = 0$) et vérifier s'ils respectent la contrainte.
+    3. Relation obtenue ($x = y$, $x = 2y$, $y = \pm x$…) → la remplacer dans **la contrainte**.
+    4. Pour **chaque cas**, recalculer le $y$ qui va avec chaque $x$.
+
+**Étape 2 — classer** (c'est là que la nature de la contrainte compte) :
+
+| Contrainte | Méthode | Conclusion |
+|------------|---------|------------|
+| **Bornée** (cercle, ellipse, sphère) | $f$ continue sur un fermé borné : **tableau des valeurs** aux candidats | Plus grande = **max global**, plus petite = **min global** |
+| **Non bornée** (droite) | **Substitution** : signe de $h''$ au point | $h'' > 0$ : **min** ; $h'' < 0$ : **max** |
+| Non bornée, $h'' = 0$ au point | Signe de $h(x) - h(x_0)$ | $\geq 0$ : min ; $\leq 0$ : max ; change : aucun des deux |
+| **Global** sur une droite ? | $h$ convexe ($h'' \geq 0$ partout) → min global ; $h \to \pm\infty$ → pas de max / pas de min | « Pas de maximum car $h \to +\infty$ » |
+
+!!! example "Cercle : $f = xy$ sur $x^2 + y^2 = 2$"
+    $y = 2\lambda x$, $x = 2\lambda y$. On divise : $\frac yx = \frac xy$, donc $x^2 = y^2$, $y = \pm x$ ($y = 0$ donne $x = 0$, hors du cercle).
+    $y = x$ : $(1, 1)$, $(-1, -1)$, $f = 1$. $y = -x$ : $(1, -1)$, $(-1, 1)$, $f = -1$.
+    Cercle borné : **max 1**, **min −1** (globaux).
+
+!!! example "Droite : $f = xy$ sur $y - 2x = 4$ (DE 2024-25)"
+    Sans : $h(x) = x(2x + 4) = 2x^2 + 4x$, $h' = 0$ en $x = -1$, $h'' = 4 > 0$ : **min $-2$** en $(-1, 2)$ ; $h \to +\infty$ : **pas de max**.
+    Avec : $y + 2\lambda = 0$, $x - \lambda = 0$ → $y = -2x$ → même point ; nature reprise de la substitution.
+
+### C. Domaine plein (disque, carré, triangle)
+
+1. **Intérieur** : $\nabla f = 0$, garder les points **strictement dedans**.
+2. **Chaque bord** : segment → substitution ; cercle → Lagrange, ou remplacer $x^2 + y^2$ par $R^2$, ou $x = R\cos t$, $y = R\sin t$.
+3. **Coins**.
+4. **Tableau** : max global et min global (fermé borné).
+
+### D. Convexité
+
+| Question | Méthode |
+|----------|---------|
+| $f$ convexe sur $\mathbb{R}^2$ ? | $H$ SDP **pour tout** $(x, y)$ : $A \geq 0$, $C \geq 0$, $AC - B^2 \geq 0$ |
+| $f$ concave ? | $H$ SDN partout : $A \leq 0$, $C \leq 0$, $AC - B^2 \geq 0$ |
+| Ni l'un ni l'autre | Trouver **un** point où $H$ est indéfinie ($AC - B^2 < 0$), ou deux points de signes opposés |
+| Domaine de convexité | Résoudre les inégalités SDP en $x, y$ : $H = \begin{pmatrix} 2 + 6x & 0 \\ 0 & 2\end{pmatrix}$ → $x \geq -\frac13$ |
+| Matrice hessienne possible ? | **Symétrique** obligatoire ; 0 sur la diagonale avec un terme non nul sur sa ligne → indéfinie |
 
 ## À maîtriser en plus (pas encore travaillé)
 
