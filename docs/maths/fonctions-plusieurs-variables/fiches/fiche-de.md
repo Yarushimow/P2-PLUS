@@ -127,6 +127,29 @@ Plus anciens (2021-2024) : vrai / faux de cours, gradient lu sur des lignes de n
     2. Essayer une **courbe** qui annule un terme gênant ($y = x$, $y = -x$, $x = y^2$…).
     3. **Deux signes différents** → point selle. **Signe constant** (par exemple une somme de carrés) → extremum.
 
+!!! example "DE 2024-25 : $f = x^4 - 2x^2y^2 + 2y^2$ (rédigé pas à pas)"
+    **Étape 1 — Dérivées, factorisées.**
+    $f_x = 4x^3 - 4xy^2 = 4x(x^2 - y^2)$ et $f_y = -4x^2y + 4y = 4y(1 - x^2)$.
+
+    **Étape 2 — Points critiques : chaque cas de $f_y = 0$, remplacé dans $f_x = 0$.**
+    Un point critique annule $f_x$ **et** $f_y$ en même temps.
+
+    - Cas $y = 0$ : $f_x = 4x^3 = 0$ donc $x = 0$ → $(0, 0)$.
+    - Cas $x = \pm1$ : $f_x = 4x(x^2 - y^2) = 0$ avec $x \neq 0$, donc $y^2 = x^2 = 1$, $y = \pm1$ → $(1, 1)$, $(1, -1)$, $(-1, 1)$, $(-1, -1)$.
+
+    **Erreur à ne pas faire** : écrire $(1, 0)$ parce que $x = 1$ annule $f_y$. Vérification : $f_x(1, 0) = 4 \neq 0$, ce n'est **pas** un point critique.
+
+    **Étape 3 — Hessienne.** $A = 12x^2 - 4y^2$, $B = -8xy$, $C = 4 - 4x^2$.
+
+    - $(\pm1, \pm1)$ : $A = 8$, $B = \mp8$, $C = 0$, $AC - B^2 = -64 < 0$ → **4 points selle**.
+    - $(0, 0)$ : $A = 0$, $B = 0$, $C = 4$, $AC - B^2 = 0$ → **le test ne conclut pas**.
+
+    **Étape 4 — Cas $AC - B^2 = 0$ : regrouper $f$ pour voir son signe.**
+    $f = x^4 + 2y^2(1 - x^2)$. Près de $(0, 0)$, $\lvert x\rvert < 1$ donc $1 - x^2 > 0$ : les deux termes sont $\geq 0$, donc $f(x, y) \geq 0 = f(0, 0)$.
+    **Minimum local** en $(0, 0)$.
+
+    Si on n'arrive pas à regrouper : tester deux chemins ; deux signes différents → selle.
+
 !!! example "DE 2025-26 : $f = x^4 + xy^2 - x^2$"
     - $f_y = 2xy = 0$ : $x = 0$ **ou** $y = 0$. $x = 0$ donne $y = 0$ ; $y = 0$ donne $4x^3 - 2x = 0$, $x \in \{0, \pm\frac{1}{\sqrt2}\}$.
     - $A = 12x^2 - 2$, $B = 2y$, $C = 2x$.
