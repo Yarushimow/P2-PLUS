@@ -10,16 +10,17 @@
 //   (« Probabilités (SM301P) » → 3) ; le CSS masque l'autre semestre.
 // - Sur une page de matière, le site prend le semestre de la matière. Changer
 //   de semestre depuis cette page renvoie à la page de la catégorie.
-// - Choix mémorisé (localStorage « semestre »). Sans JavaScript, tout reste
-//   affiché.
+// - Choix mémorisé le temps de la visite (sessionStorage « semestre ») : à
+//   chaque ouverture du site, on repart sur le semestre en cours (voir
+//   extra.debut_s4 dans mkdocs.yml). Sans JavaScript, tout reste affiché.
 (() => {
   const CLE = "semestre";
   const SEMESTRES = ["3", "4"];
   const racine = document.documentElement;
 
-  const actuel = () => (SEMESTRES.includes(racine.dataset.semestre) ? racine.dataset.semestre : "3");
+  const actuel = () => (SEMESTRES.includes(racine.dataset.semestre) ? racine.dataset.semestre : "4");
   function memoriser(s) {
-    try { localStorage.setItem(CLE, s); } catch { /* stockage indisponible */ }
+    try { sessionStorage.setItem(CLE, s); } catch { /* stockage indisponible */ }
   }
 
   // Semestre d'un code de module : 3e caractère (SM301P → 3, TI404P → 4)
@@ -126,11 +127,6 @@
     else if (page) memoriser(page);
     majBoutons();
   }
-
-  // Choix fait dans un autre onglet
-  window.addEventListener("storage", (e) => {
-    if (e.key === CLE && SEMESTRES.includes(e.newValue)) changer(e.newValue, false);
-  });
 
   if (typeof document$ !== "undefined") document$.subscribe(initialiser);
   else document.addEventListener("DOMContentLoaded", initialiser);

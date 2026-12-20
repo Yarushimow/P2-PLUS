@@ -137,9 +137,9 @@ extra_css:
   
 extra:
   # Premier jour du semestre 4 : avant cette date, le site s'ouvre sur le S3,
-  # après, sur le S4 (tant que le visiteur n'a pas choisi lui-même).
+  # après, sur le S4 (le choix du visiteur ne vaut que pour sa visite).
   # Voir javascripts/semestres.js.
-  debut_s4: "2027-02-01T00:00:00+01:00"
+  debut_s4: "2026-12-20T00:00:00+01:00"
   # Mesure d'audience GoatCounter (sans cookies, sans identifier les visiteurs) :
   # code du site créé sur goatcounter.com → https://<code>.goatcounter.com
   # Laisser vide pour désactiver. Voir javascripts/statistiques.js.

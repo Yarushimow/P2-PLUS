@@ -34,8 +34,9 @@
     Semestre affiché (javascripts/semestres.js) : posé ici, dans le <head>,
     pour que le thème du semestre s'applique sans clignotement.
     Sur une page de matière, c'est le semestre de la matière (3e caractère
-    du code, ex. SM401P → 4) ; ailleurs, le choix mémorisé ; sans choix, le
-    semestre en cours d'après la date de rentrée du S4 (extra.debut_s4).
+    du code, ex. SM401P → 4) ; ailleurs, le choix fait pendant la visite
+    (sessionStorage) ; à l'ouverture du site, le semestre en cours d'après
+    la date de rentrée du S4 (extra.debut_s4).
   -#}
   {%- set ns = namespace(semestre="") -%}
   {%- for parent in page.ancestors if parent.title and parent.title.endswith(")") and "(" in parent.title -%}
@@ -47,8 +48,8 @@
       const page = "{{ ns.semestre }}";
       let s = page;
       try {
-        if (page) localStorage.setItem("semestre", page);
-        else s = localStorage.getItem("semestre");
+        if (page) sessionStorage.setItem("semestre", page);
+        else s = sessionStorage.getItem("semestre");
       } catch (e) {
         /* stockage indisponible */
       }
