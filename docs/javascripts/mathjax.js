@@ -49,6 +49,17 @@ window.MathJax = {
     });
   }
 
+  // Pour le contenu ajouté après coup (recherche Ctrl+K, notes épinglées) :
+  // charge MathJax si besoin (il met alors toute la page en forme au démarrage),
+  // sinon ne re-rend que l'élément donné.
+  window.rendreFormules = (el) => {
+    if (!el?.querySelector(".arithmatex")) return;
+    if (charger(MATHJAX)) return;
+    const mj = window.MathJax;
+    if (!mj?.startup?.promise) return;
+    mj.startup.promise.then(() => mj.typesetPromise([el])).catch(() => {});
+  };
+
   if (typeof document$ !== "undefined") document$.subscribe(surPage);
   else document.addEventListener("DOMContentLoaded", surPage);
 })();

@@ -74,6 +74,8 @@ plugins:
 # Index pour les IA (llms.txt, pages .md, agenda) générés à chaque build : voir hooks/llms.py
 hooks:
   - hooks/llms.py
+  # Index des encadrés (définitions, théorèmes…) pour la recherche Ctrl+K : hooks/notions.py
+  - hooks/notions.py
 
 markdown_extensions:
   - abbr
@@ -124,6 +126,7 @@ extra_javascript:
   - javascripts/fond-accueil.js
   - javascripts/export.js
   - javascripts/notes.js
+  - javascripts/notions.js
   - javascripts/statistiques.js
   # Assistant de révision IA (charge marked à la demande)
   - javascripts/assistant.js
@@ -136,6 +139,7 @@ extra_css:
   - stylesheets/versions.css
   - stylesheets/coffre.css
   - stylesheets/notes.css
+  - stylesheets/notions.css
   - stylesheets/accueil-rotation.css
   - stylesheets/assistant.css
   

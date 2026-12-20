@@ -178,3 +178,8 @@ html[data-note] .md-main__inner { margin-top: 0; }
 html[data-note] .md-content__inner { margin: 0 0.8rem; padding-top: 0.4rem; }
 html[data-note] .md-content { max-width: none; }
 html[data-note] .md-grid { max-width: none; }
+
+/* Encadré épinglé depuis la recherche Ctrl+K (notions.js) */
+.note--notion .note__corps { background: var(--md-default-bg-color); }
+.note__notion { padding: 0.5rem 0.6rem; font-size: 0.68rem; }
+.note__notion .admonition { margin: 0; }

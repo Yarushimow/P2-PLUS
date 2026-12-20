@@ -1,0 +1,222 @@
+/* ==================================================================== */
+/* Recherche instantanée des notions, Ctrl+K (docs/javascripts/notions.js) */
+/* ==================================================================== */
+
+/* ---------- Bouton de l'en-tête ---------- */
+.notions-bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0.3rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: 600 0.62rem/1 var(--md-text-font-family, inherit);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.notions-bouton:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent); }
+.notions-bouton svg { width: 1rem; height: 1rem; fill: currentColor; }
+.notions-bouton kbd {
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  font: 600 0.55rem/1.2 var(--md-code-font-family, monospace);
+  box-shadow: none;
+  color: inherit;
+}
+@media screen and (max-width: 76.1875em) { .notions-bouton kbd { display: none; } }
+@media screen and (max-width: 44.9375em) {
+  .notions-bouton { padding: 0.35rem; border-color: transparent; }
+  .notions-bouton__texte { display: none; }
+}
+
+/* ---------- Fenêtre ---------- */
+.notions {
+  width: min(58rem, calc(100vw - 1.5rem));
+  max-height: min(40rem, calc(100vh - 3rem));
+  margin: 6vh auto auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--site-border);
+  border-radius: 14px;
+  background: var(--site-surface);
+  color: var(--md-default-fg-color);
+  box-shadow: 0 30px 80px -20px rgba(15, 23, 42, 0.55), 0 6px 18px rgba(15, 23, 42, 0.18);
+}
+.notions[open] { display: flex; flex-direction: column; animation: notions-arrivee 0.18s ease-out; }
+.notions::backdrop { background: rgba(15, 23, 42, 0.45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+@keyframes notions-arrivee { from { opacity: 0; transform: translateY(-8px) scale(0.985); } }
+@media (prefers-reduced-motion: reduce) { .notions[open] { animation: none; } }
+
+.notions__tete {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--site-border);
+}
+.notions__tete > svg { flex: none; width: 1.2rem; height: 1.2rem; fill: var(--md-default-fg-color--light); }
+.notions__champ {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: 500 0.9rem/1.4 var(--md-text-font-family, inherit);
+}
+.notions__champ::-webkit-search-cancel-button { display: none; }
+.notions kbd {
+  display: inline-block;
+  padding: 0.12rem 0.35rem;
+  border: 1px solid var(--site-border);
+  border-radius: 5px;
+  background: var(--site-surface-2);
+  color: var(--md-default-fg-color--light);
+  font: 600 0.56rem/1.2 var(--md-code-font-family, monospace);
+}
+
+.notions__filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid var(--site-border);
+}
+.notions__filtre {
+  padding: 0.28rem 0.65rem;
+  border: 1px solid var(--site-border);
+  border-radius: 999px;
+  background: none;
+  color: var(--md-default-fg-color--light);
+  font: 600 0.6rem/1 var(--md-text-font-family, inherit);
+  cursor: pointer;
+}
+.notions__filtre:hover { color: var(--md-default-fg-color); border-color: var(--md-default-fg-color--lighter); }
+.notions__filtre[aria-pressed="true"] { color: #fff; background: var(--md-primary-fg-color); border-color: transparent; }
+.notions__filtre--matiere { margin-left: auto; }
+
+/* ---------- Résultats | aperçu ---------- */
+.notions__corps {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  flex: 1;
+  min-height: 0;
+}
+.notions__liste {
+  margin: 0;
+  padding: 0.35rem;
+  overflow-y: auto;
+  list-style: none;
+  border-right: 1px solid var(--site-border);
+}
+.notions__groupe {
+  padding: 0.55rem 0.6rem 0.25rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.notions__resultat {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.notions__resultat.est-choisi { background: color-mix(in srgb, var(--md-primary-fg-color) 12%, transparent); }
+.notions__texte { display: flex; flex-direction: column; gap: 0.12rem; min-width: 0; }
+.notions__titre { font-size: 0.72rem; font-weight: 600; line-height: 1.35; }
+.notions__lieu {
+  overflow: hidden;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.58rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.notions__vide { padding: 1.2rem 0.8rem; color: var(--md-default-fg-color--light); font-size: 0.68rem; }
+
+/* Pastille du type, aux couleurs des encadrés */
+.notions__type {
+  flex: none;
+  min-width: 4.6rem;
+  margin-top: 0.05rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 5px;
+  font-size: 0.54rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--notions-type, #64748b);
+  background: color-mix(in srgb, var(--notions-type, #64748b) 14%, transparent);
+}
+.notions__type[data-type="definition"] { --notions-type: #2563eb; }
+.notions__type[data-type="theoreme"] { --notions-type: #7c3aed; }
+.notions__type[data-type="methode"] { --notions-type: #059669; }
+.notions__type[data-type="piege"] { --notions-type: #dc2626; }
+[data-md-color-scheme="slate"] .notions__type[data-type="definition"] { --notions-type: #60a5fa; }
+[data-md-color-scheme="slate"] .notions__type[data-type="theoreme"] { --notions-type: #a78bfa; }
+[data-md-color-scheme="slate"] .notions__type[data-type="methode"] { --notions-type: #34d399; }
+[data-md-color-scheme="slate"] .notions__type[data-type="piege"] { --notions-type: #f87171; }
+
+.notions__apercu {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0.8rem 1rem 0.9rem;
+  overflow-y: auto;
+  background: var(--site-surface-2);
+}
+.notions__apercu.est-vide { display: none; }
+.notions__chemin { margin: 0 0 0.5rem; color: var(--md-default-fg-color--light); font-size: 0.58rem; }
+.notions__encadre { font-size: 0.72rem; }
+.notions__encadre .admonition { margin: 0; }
+.notions__actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: auto; padding-top: 0.8rem; }
+.notions__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.75rem;
+  border: 1px solid var(--site-border);
+  border-radius: 999px;
+  background: var(--site-surface);
+  color: var(--md-default-fg-color) !important;
+  font: 600 0.62rem/1 var(--md-text-font-family, inherit);
+  text-decoration: none;
+  cursor: pointer;
+}
+.notions__action svg { width: 0.95rem; height: 0.95rem; fill: currentColor; }
+.notions__action:hover { border-color: var(--md-primary-fg-color); color: var(--md-primary-fg-color) !important; }
+.notions__action--epingler { color: #fff !important; background: var(--md-primary-fg-color); border-color: transparent; }
+.notions__action--epingler:hover { color: #fff !important; filter: brightness(1.08); }
+.notions__action--epingler.est-epingle { background: var(--site-surface); color: var(--md-default-fg-color) !important; border-color: var(--site-border); }
+
+.notions__pied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--site-border);
+  color: var(--md-default-fg-color--light);
+  font-size: 0.58rem;
+}
+.notions__pied kbd { margin-right: 0.15rem; }
+
+/* Téléphone : liste puis aperçu, l'un sous l'autre */
+@media screen and (max-width: 44.9375em) {
+  .notions { margin-top: 0.75rem; max-height: calc(100vh - 1.5rem); }
+  .notions__corps { grid-template-columns: 1fr; grid-template-rows: minmax(8rem, 40%) 1fr; }
+  .notions__liste { border-right: 0; border-bottom: 1px solid var(--site-border); }
+  .notions__pied, .notions__echap { display: none; }
+}
+
+/* Encadré visé en arrivant par « Ouvrir la page » : il clignote doucement */
+.md-typeset .admonition:target { animation: notions-cible 1.6s ease-out 0.2s 1; scroll-margin-top: 5rem; }
+@keyframes notions-cible {
+  0%, 40% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--md-accent-fg-color) 45%, transparent); }
+  100% { box-shadow: 0 0 0 4px transparent; }
+}

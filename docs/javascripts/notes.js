@@ -7,6 +7,7 @@
 //   page. On la déplace par sa barre de titre, on la redimensionne par le coin en
 //   haut à gauche, on la passe en plein écran (bouton ou double-clic sur la barre,
 //   Échap pour en sortir) et la croix la retire.
+// - La recherche Ctrl+K (notions.js) épingle aussi un encadré seul (type « notion »).
 // - Le bouton « — » réduit la note à sa barre (on la déplie du même bouton).
 // - Une page entière s'affiche dans un cadre (iframe) allégé : sans en-tête ni menus
 //   (html[data-note], posé par overrides/main.html quand la page est dans un cadre).
@@ -226,6 +227,14 @@
       img.alt = note.titre;
       img.draggable = false;
       corps.append(img);
+    } else if (note.type === "notion") {
+      // Encadré venu de la recherche Ctrl+K (notions.js)
+      const bloc = document.createElement("div");
+      bloc.className = "md-typeset note__notion";
+      bloc.innerHTML = `<div class="admonition ${note.genre}"><p class="admonition-title"></p>${note.html}</div>`;
+      bloc.querySelector(".admonition-title").innerHTML = note.titreHtml || note.titre;
+      corps.append(bloc);
+      requestAnimationFrame(() => window.rendreFormules?.(bloc));
     } else {
       const cadre = document.createElement("iframe");
       cadre.src = note.url;
@@ -438,6 +447,13 @@
     placerBoutonsImages();
     afficher();
   }
+
+  // Pour les autres scripts (recherche Ctrl+K) : épingler une note, savoir si elle l'est
+  window.notes = {
+    epingler: (note) => epingler(note),
+    retirer: (id) => retirer(id),
+    estEpinglee: (id) => !!trouver(id),
+  };
 
   if (typeof document$ !== "undefined") document$.subscribe(initialiser);
   else document.addEventListener("DOMContentLoaded", initialiser);
