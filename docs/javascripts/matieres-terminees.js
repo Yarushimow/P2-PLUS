@@ -53,7 +53,9 @@
     });
 
     // Cartes : celles dont le lien « Réviser » mène à la matière
-    document.querySelectorAll(".md-typeset .grid.cards > ul > li").forEach((carte) => {
+    // (accueil : chaque matière d'une carte « catégorie », pas la carte entière ;
+    // voir accueil-rotation.js)
+    document.querySelectorAll(".md-typeset .grid.cards > ul > li:not(.rotation-carte), .rotation-diapo").forEach((carte) => {
       if ([...carte.querySelectorAll("a[href]")].some(fini)) carte.classList.add("matiere-terminee");
     });
   }

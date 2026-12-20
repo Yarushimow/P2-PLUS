@@ -114,6 +114,7 @@ extra_javascript:
   - javascripts/mathjax.js
   - javascripts/agenda.js
   - javascripts/titre-accueil.js
+  - javascripts/accueil-rotation.js
   - javascripts/menu.js
   - javascripts/semestres.js
   - javascripts/matieres-terminees.js
@@ -135,6 +136,7 @@ extra_css:
   - stylesheets/versions.css
   - stylesheets/coffre.css
   - stylesheets/notes.css
+  - stylesheets/accueil-rotation.css
   - stylesheets/assistant.css
   
 extra:

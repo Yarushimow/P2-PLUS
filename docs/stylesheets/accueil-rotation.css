@@ -1,0 +1,145 @@
+/* ==================================================================== */
+/* Accueil : une carte par catégorie qui fait défiler ses matières       */
+/* (docs/javascripts/accueil-rotation.js)                               */
+/* ==================================================================== */
+
+.md-typeset .accueil-rotation { margin-top: 1rem; }
+.md-typeset .accueil-rotation > ul > li.rotation-carte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.05rem 1.15rem 0.9rem;
+}
+
+/* ---------- En-tête : la catégorie ---------- */
+.md-typeset .rotation-categorie {
+  position: relative;
+  z-index: 1; /* au-dessus du lien qui couvre la carte */
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--site-border);
+  color: var(--md-default-fg-color);
+}
+.md-typeset a.rotation-categorie:hover .rotation-categorie__nom { color: var(--md-primary-fg-color); }
+.md-typeset .rotation-categorie__nom {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: color 0.15s ease;
+}
+.md-typeset .rotation-categorie__nom .twemoji { color: var(--md-primary-fg-color); }
+.md-typeset .rotation-categorie__nombre {
+  flex: none;
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color--light);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Matières : empilées, une seule visible ---------- */
+.md-typeset .rotation-scene {
+  display: grid;
+  flex: 1;
+}
+.md-typeset .rotation-diapo {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(14px);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.35s;
+}
+.md-typeset .rotation-diapo.est-active {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.35s ease 0.08s, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s, visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .rotation-diapo,
+  .md-typeset .rotation-diapo.est-active { transform: none; transition: none; }
+}
+
+.md-typeset .rotation-diapo > p { margin: 0 0 0.45rem; }
+.md-typeset .rotation-diapo > p:first-child { font-size: 0.82rem; }
+.md-typeset .rotation-diapo > hr { display: none; }
+.md-typeset .rotation-diapo > p:last-child { margin-bottom: 0; }
+/* « Réviser » de la matière affichée : toute la carte y mène */
+.md-typeset .rotation-diapo.est-active > p:last-child > a:only-child::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--site-radius);
+}
+
+/* ---------- Pied : barre de progression et points ---------- */
+.md-typeset .rotation-pied {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.md-typeset .rotation-pied.est-seule { display: none; }
+.md-typeset .rotation-barre {
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--site-border);
+}
+.md-typeset .rotation-barre > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--md-primary-fg-color), var(--md-accent-fg-color));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.md-typeset .rotation-barre > span.est-en-cours {
+  animation: rotation-progression var(--rotation-duree, 2s) linear forwards;
+}
+/* Pause au survol ou au clavier : la barre (et donc le défilement) s'arrête */
+.md-typeset .rotation-carte:is(:hover, :focus-within) .rotation-barre > span { animation-play-state: paused; }
+@keyframes rotation-progression { to { transform: scaleX(1); } }
+
+.md-typeset .rotation-points { display: flex; gap: 0.3rem; }
+.md-typeset .rotation-point {
+  width: 0.42rem;
+  height: 0.42rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--md-default-fg-color--lighter);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+.md-typeset .rotation-point:hover { background: var(--md-default-fg-color--light); }
+.md-typeset .rotation-point[aria-current="true"] { width: 1.1rem; background: var(--md-primary-fg-color); }
+.md-typeset .rotation-point:focus-visible { outline: 2px solid var(--md-primary-fg-color); outline-offset: 2px; }
+
+/* ---------- Matière dont le DE est passé (matieres-terminees.js) ---------- */
+.md-typeset .rotation-diapo.matiere-terminee,
+.md-typeset .rotation-diapo.matiere-terminee :is(a, .twemoji, code) { color: var(--matiere-terminee) !important; }
+.md-typeset .rotation-diapo.matiere-terminee > p:first-child strong {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+.md-typeset .rotation-diapo.matiere-terminee > p:first-child::after {
+  content: "DE passé ✓";
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--md-default-fg-color--lightest);
+  font-size: 0.6rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
