@@ -9,6 +9,9 @@
 // Le script GoatCounter est ajouté par overrides/main.html quand
 // `extra.goatcounter` est rempli dans mkdocs.yml ; il ignore localhost.
 (() => {
+  // Page affichée dans une note épinglée (notes.js) : déjà comptée dans la fenêtre principale
+  if (window.self !== window.top) return;
+
   // ---------- Envoi (GoatCounter se charge en asynchrone, ou est bloqué) ----------
   const enAttente = [];
   function envoyer(donnees) {

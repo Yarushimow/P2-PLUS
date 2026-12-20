@@ -2,6 +2,7 @@
   Copie de partials/actions.html (Material for MkDocs), plus deux boutons
   d'export de la page : PDF (impression du navigateur) et Markdown (source de
   la page sur GitHub). Voir javascripts/export.js.
+  Et un bouton pour épingler la page en note (post-it). Voir javascripts/notes.js.
 -#}
 {% if page.edit_url %}
   {% if "content.action.edit" in features %}
@@ -31,6 +32,10 @@
     {% include ".icons/material/language-markdown-outline.svg" %}
   </button>
 {% endif %}
+<button type="button" class="md-content__button md-icon note-epingler"
+        title="Épingler cette page en note" aria-pressed="false">
+  {% include ".icons/material/pin-outline.svg" %}
+</button>
 <button type="button" class="md-content__button md-icon export-bouton export-pdf"
         title="Exporter la page en PDF">
   {% include ".icons/material/file-pdf-box.svg" %}

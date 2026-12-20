@@ -122,6 +122,7 @@ extra_javascript:
   - javascripts/coffre.js
   - javascripts/fond-accueil.js
   - javascripts/export.js
+  - javascripts/notes.js
   - javascripts/statistiques.js
   # Assistant de révision IA (charge marked à la demande)
   - javascripts/assistant.js
@@ -133,6 +134,7 @@ extra_css:
   - stylesheets/mobile.css
   - stylesheets/versions.css
   - stylesheets/coffre.css
+  - stylesheets/notes.css
   - stylesheets/assistant.css
   
 extra:

@@ -20,6 +20,7 @@
 
   const actuel = () => (SEMESTRES.includes(racine.dataset.semestre) ? racine.dataset.semestre : "4");
   function memoriser(s) {
+    if (window.self !== window.top) return; // page affichée dans une note (notes.js)
     try { sessionStorage.setItem(CLE, s); } catch { /* stockage indisponible */ }
   }
 

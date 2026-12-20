@@ -46,9 +46,13 @@
   <script>
     (() => {
       const page = "{{ ns.semestre }}";
+      // Page affichée dans une note épinglée (javascripts/notes.js) : version allégée,
+      // et elle ne change pas le semestre de la fenêtre principale
+      const dansNote = window.self !== window.top;
+      if (dansNote) document.documentElement.dataset.note = "";
       let s = page;
       try {
-        if (page) sessionStorage.setItem("semestre", page);
+        if (page && !dansNote) sessionStorage.setItem("semestre", page);
         else s = sessionStorage.getItem("semestre");
       } catch (e) {
         /* stockage indisponible */
