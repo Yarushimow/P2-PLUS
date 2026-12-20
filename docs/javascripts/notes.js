@@ -7,8 +7,10 @@
 //   page. On la déplace par sa barre de titre, on la redimensionne par le coin en
 //   haut à gauche, on la passe en plein écran (bouton ou double-clic sur la barre,
 //   Échap pour en sortir) et la croix la retire.
+// - Le bouton « — » réduit la note à sa barre (on la déplie du même bouton).
 // - Une page entière s'affiche dans un cadre (iframe) allégé : sans en-tête ni menus
 //   (html[data-note], posé par overrides/main.html quand la page est dans un cadre).
+//   Un lien cliqué dans la note s'ouvre dans la fenêtre principale.
 // - Notes mémorisées dans le navigateur (localStorage « notes-epinglees ») : elles
 //   restent d'une visite à l'autre et entre les onglets, jusqu'à la croix. Une page
 //   épinglée s'ouvre sur la version (simplifiée / papier) et à l'endroit où on était,
@@ -57,6 +59,28 @@
       minuteurDefil = setTimeout(() => ecrireDefil(chemin(), { v: versionActive(), y: Math.round(scrollY) }), 200);
     };
     addEventListener("scroll", memoriser, { passive: true });
+
+    // Un lien cliqué dans la note s'ouvre dans la fenêtre principale  ; la note garde sa page
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest?.("a[href]");
+      if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin) { a.target = "_blank"; a.rel = "noopener"; return; }
+      if (url.pathname === location.pathname && url.hash) return; // ancre dans la page
+      // La navigation instantanée de la note ne doit pas voir ce clic
+      e.preventDefault();
+      e.stopPropagation();
+      if (/\.(jpe?g|png|gif|svg|webp|pdf)$/i.test(url.pathname)) { window.open(url.href, "_blank", "noopener"); return; }
+      // Lien temporaire cliqué dans la fenêtre principale : Material l'intercepte
+      // (navigation instantanée, adresse et historique à jour)
+      const doc = window.top.document;
+      const lien = doc.createElement("a");
+      lien.href = url.href;
+      lien.hidden = true;
+      doc.body.append(lien);
+      lien.click();
+      lien.remove();
+    }, true);
     document.addEventListener("change", (e) => { if (e.target.matches?.(".tabbed-set > input")) memoriser(); });
     const initialiserCadre = () => {
       restaure = false;
@@ -101,22 +125,32 @@
     return zone;
   }
 
-  // Taille et position par défaut : en bas à droite ; les suivantes se rangent à
-  // gauche des précédentes (puis au-dessus), sans les recouvrir
+  // Taille et position par défaut : en bas à droite, à la première place libre
+  // (à gauche des notes déjà là, puis au-dessus), sans recouvrir les autres.
+  // Sur téléphone, la note prend au plus 60 % de la largeur et 35 % de la hauteur.
   const L_DEFAUT = 320, H_DEFAUT = 240, ECART = 12;
-  function placerParDefaut(note, rang) {
-    const l = Math.min(L_DEFAUT, innerWidth - 2 * MARGE);
-    const h = Math.min(H_DEFAUT, innerHeight - 2 * MARGE);
+  const seChevauchent = (a, b) =>
+    a.x < b.x + b.l && b.x < a.x + a.l && a.y < b.y + b.h && b.y < a.y + a.h;
+  function placerParDefaut(note, autres) {
+    const l = Math.max(MIN_L, Math.min(L_DEFAUT, innerWidth * 0.6, innerWidth - 2 * MARGE));
+    const h = Math.max(MIN_H, Math.min(H_DEFAUT, innerHeight * 0.35, innerHeight - 2 * MARGE));
     const parLigne = Math.max(1, Math.floor((innerWidth - 2 * MARGE + ECART) / (l + ECART)));
-    const col = rang % parLigne, ligne = Math.floor(rang / parLigne) % 3;
-    note.l = l;
-    note.h = h;
-    note.x = innerWidth - MARGE - l - col * (l + ECART);
-    note.y = innerHeight - MARGE - h - ligne * (h + ECART);
+    const lignes = Math.max(1, Math.floor((innerHeight - 2 * MARGE + ECART) / (h + ECART)));
+    for (let rang = 0; rang < parLigne * lignes; rang++) {
+      const col = rang % parLigne, ligne = Math.floor(rang / parLigne);
+      const place = {
+        x: innerWidth - MARGE - l - col * (l + ECART),
+        y: innerHeight - MARGE - h - ligne * (h + ECART), l, h,
+      };
+      if (!autres.some((n) => !n.plein && seChevauchent(place, n))) return Object.assign(note, place);
+    }
+    // Écran plein de notes : en bas à droite, par-dessus
+    return Object.assign(note, { x: innerWidth - MARGE - l, y: innerHeight - MARGE - h, l, h });
   }
 
   // Garde la note visible si la fenêtre du navigateur a rétréci
   function borner(note) {
+    if (note.y == null) return;
     note.l = Math.max(MIN_L, Math.min(note.l, innerWidth - 2 * MARGE));
     note.h = Math.max(MIN_H, Math.min(note.h, innerHeight - 2 * MARGE));
     note.x = Math.max(MARGE, Math.min(note.x, innerWidth - note.l - MARGE));
@@ -126,7 +160,18 @@
   function appliquer(el, note) {
     borner(note);
     Object.assign(el.style, { left: `${note.x}px`, top: `${note.y}px`, width: `${note.l}px`, height: `${note.h}px` });
+    // Réduite : seule la barre reste, collée au bas de la note
+    if (note.reduit && !note.plein) {
+      Object.assign(el.style, { top: "auto", bottom: `${innerHeight - note.y - note.h}px`, height: "auto" });
+    } else {
+      el.style.bottom = "";
+    }
     el.classList.toggle("est-plein", !!note.plein);
+    el.classList.toggle("est-reduite", !!note.reduit && !note.plein);
+    const reduire = el.querySelector(".note__reduire");
+    reduire.title = note.reduit ? "Déplier la note" : "Réduire la note";
+    reduire.setAttribute("aria-label", reduire.title);
+    reduire.setAttribute("aria-expanded", String(!note.reduit));
     const plein = el.querySelector(".note__plein");
     plein.title = note.plein ? "Réduire (Échap)" : "Plein écran";
     plein.setAttribute("aria-label", plein.title);
@@ -140,6 +185,7 @@
   }
 
   const ICONES = {
+    reduire: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13H5v-2h14z"/></svg>',
     plein: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h5V3H3v7h2zm5 14H5v-5H3v7h7zm11-5h-2v5h-5v2h7zm-2-4h2V3h-7v2h5z"/></svg>',
     fermer: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>',
   };
@@ -166,7 +212,11 @@
     fermer.title = "Retirer la note";
     fermer.setAttribute("aria-label", fermer.title);
     fermer.innerHTML = ICONES.fermer;
-    barre.append(titre, plein, fermer);
+    const reduire = document.createElement("button");
+    reduire.type = "button";
+    reduire.className = "note__bouton note__reduire";
+    reduire.innerHTML = ICONES.reduire;
+    barre.append(titre, reduire, plein, fermer);
 
     const corps = document.createElement("div");
     corps.className = "note__corps";
@@ -190,6 +240,7 @@
 
     el.append(barre, corps, poignee);
 
+    reduire.addEventListener("click", () => basculerReduit(note.id));
     plein.addEventListener("click", () => basculerPlein(note.id));
     fermer.addEventListener("click", () => retirer(note.id));
     barre.addEventListener("dblclick", (e) => { if (!e.target.closest("a, button")) basculerPlein(note.id); });
@@ -203,6 +254,7 @@
   function glisser(prise, el, note, mode) {
     prise.addEventListener("pointerdown", (e) => {
       if (e.button !== 0 || note.plein || e.target.closest("a, button")) return;
+      if (mode === "redimensionner" && note.reduit) return;
       e.preventDefault();
       prise.setPointerCapture(e.pointerId);
       el.classList.add("est-manipulee"); // l'iframe ne capte plus la souris pendant le geste
@@ -242,8 +294,8 @@
     for (const [id, el] of fenetres) {
       if (!trouver(id)) { el.remove(); fenetres.delete(id); }
     }
-    notes.forEach((note, rang) => {
-      if (note.x == null) placerParDefaut(note, rang);
+    notes.forEach((note) => {
+      if (note.x == null) placerParDefaut(note, notes.filter((n) => n !== note && n.x != null));
       let el = fenetres.get(note.id);
       if (!el) {
         el = creerFenetre(note);
@@ -274,10 +326,20 @@
     afficher();
   }
 
+  function basculerReduit(id) {
+    const note = trouver(id);
+    if (!note) return;
+    note.reduit = !note.reduit;
+    if (note.reduit) note.plein = false;
+    ecrire();
+    appliquer(fenetres.get(id), note);
+  }
+
   function basculerPlein(id) {
     const note = trouver(id);
     if (!note) return;
     note.plein = !note.plein;
+    if (note.plein) note.reduit = false;
     ecrire();
     const el = fenetres.get(id);
     appliquer(el, note);
