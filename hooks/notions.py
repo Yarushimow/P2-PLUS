@@ -6,6 +6,12 @@ des pages publiques reçoit une ancre (id="notion-<n>") et est recopié dans
 page, matière (« Nom (CODE) ») et contenu HTML (liens et images en chemins absolus,
 formules laissées en \\( … \\) pour MathJax).
 
+Chaque section (titre h2 ou h3 et son contenu jusqu'au titre suivant) est aussi
+indexée, type « section » : on retrouve ainsi ce qui n'est pas dans un encadré
+(exercices de TD, formules du texte…). Pour garder l'index léger, une section n'y
+apporte que ses mots (« x » : mots distincts, normalisés comme dans notions.js) ;
+son aperçu est lu dans la page elle-même au moment de l'afficher.
+
 Les pages du coffre chiffré (`class="coffre"`) ne sont pas indexées.
 Fichier généré : ne jamais l'éditer à la main.
 """
@@ -16,6 +22,7 @@ import html as html_lib
 import json
 import logging
 import re
+import unicodedata
 from pathlib import Path
 from typing import Any
 from urllib.parse import urljoin, urlparse
@@ -29,6 +36,10 @@ TITRE_SECTION = re.compile(r"<h([23])\b[^>]*>(.*?)</h\1>", re.S)
 TITRE_ENCADRE = re.compile(r'^\s*<p class="admonition-title">(.*?)</p>\s*', re.S)
 LIEN = re.compile(r'\b(href|src)="([^"]+)"')
 CODE_MATIERE = re.compile(r"\(([A-Z]{2}\d{3}[A-Z]?)\)\s*$")
+
+BALISE = re.compile(r"<(/?)([a-zA-Z][a-zA-Z0-9]*)\b[^>]*?(/?)>")
+VIDES = {"br", "hr", "img", "input", "meta", "link", "source", "wbr", "col", "area", "embed", "track", "param"}
+LIMITE_MOTS_SECTION = 2500  # caractères de mots distincts gardés par section
 
 NOTIONS: list[dict[str, Any]] = []
 
@@ -47,6 +58,35 @@ def _fin_bloc(contenu: str, debut: int) -> int:
         if profondeur == 0:
             return m.end()
     return -1
+
+
+def _fin_section(html: str, debut: int) -> int:
+    """Fin du contenu qui suit un titre : titre h1-h3 suivant au même niveau
+    d'imbrication, ou fermeture du bloc qui contient le titre (onglet…)."""
+    profondeur = 0
+    for m in BALISE.finditer(html, debut):
+        fermante, nom, auto = m.group(1), m.group(2).lower(), m.group(3)
+        if not fermante and profondeur == 0 and nom in ("h1", "h2", "h3"):
+            return m.start()
+        if nom in VIDES or auto:
+            continue
+        profondeur += -1 if fermante else 1
+        if profondeur < 0:
+            return m.start()
+    return len(html)
+
+
+def _mots(texte: str) -> str:
+    """Mots distincts (≥ 2 lettres), normalisés comme normaliser() de notions.js."""
+    texte = unicodedata.normalize("NFD", texte.lower())
+    texte = "".join(c for c in texte if not unicodedata.combining(c))
+    texte = re.sub(r"\\[a-z]+|[\\{}()\[\]^_$]", " ", texte)
+    texte = re.sub(r"[^a-z0-9+\-=<>'’]+", " ", texte)
+    vus: dict[str, None] = {}
+    for mot in texte.split():
+        if len(mot) >= 2:
+            vus.setdefault(mot, None)
+    return " ".join(vus)[:LIMITE_MOTS_SECTION].rsplit(" ", 1)[0]
 
 
 def _matiere(page: Any) -> str:
@@ -110,6 +150,29 @@ def on_page_content(html: str, page: Any, config: Any, files: Any, **kwargs: Any
         morceaux.append(f'<div class="admonition {m.group(1)}" id="{ancre}">')
         curseur = m.end()
     morceaux.append(html[curseur:])
+
+    # Sections : titres h2 / h3 qui ont une ancre. Pas sur l'accueil ni les pages
+    # générales (catégories, agenda…) : seulement dans les matières.
+    if page.file.src_uri.count("/") < 2:
+        return "".join(morceaux)
+    parent_h2 = ""
+    for m in re.finditer(r'<h([23]) id="([^"]+)"[^>]*>(.*?)</h\1>', html, re.S):
+        niveau, ancre, titre_html = m.group(1), m.group(2), m.group(3)
+        titre_html = re.sub(r'<a class="headerlink"[^>]*>.*?</a>', "", titre_html, flags=re.S).strip()
+        if niveau == "2":
+            parent_h2 = _texte(titre_html)
+        texte = _texte(html[m.end():_fin_section(html, m.end())])
+        if len(texte.strip()) < 40:  # titre suivi d'un simple sous-titre : rien à montrer
+            continue
+        NOTIONS.append({
+            "t": "section",
+            "ti": LIEN.sub(absolu, titre_html),
+            "s": parent_h2 if niveau == "3" else "",
+            "p": page.title or "",
+            "m": matiere,
+            "u": f"{url_page}#{ancre}",
+            "x": _mots(f"{_texte(titre_html)} {texte}"),
+        })
     return "".join(morceaux)
 
 
@@ -117,4 +180,6 @@ def on_post_build(config: Any, **kwargs: Any) -> None:
     sortie = Path(config["site_dir"]) / "data" / "notions.json"
     sortie.parent.mkdir(parents=True, exist_ok=True)
     sortie.write_text(json.dumps(NOTIONS, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    log.info("notions : %d encadrés indexés dans data/notions.json", len(NOTIONS))
+    nb_sections = sum(1 for n in NOTIONS if n["t"] == "section")
+    log.info("notions : %d encadrés et %d sections indexés dans data/notions.json",
+             len(NOTIONS) - nb_sections, nb_sections)

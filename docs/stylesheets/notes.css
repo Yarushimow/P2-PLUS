@@ -183,3 +183,6 @@ html[data-note] .md-grid { max-width: none; }
 .note--notion .note__corps { background: var(--md-default-bg-color); }
 .note__notion { padding: 0.5rem 0.6rem; font-size: 0.68rem; }
 .note__notion .admonition { margin: 0; }
+.md-typeset .note__section-titre { margin: 0 0 0.5rem; font-size: 0.8rem; }
+.note__notion img { max-width: 100%; height: auto; }
+.note__titre mjx-container { font-size: 95% !important; margin: 0 !important; }

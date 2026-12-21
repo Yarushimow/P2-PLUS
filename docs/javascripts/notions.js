@@ -1,8 +1,10 @@
 // Recherche instantanée des notions (Ctrl+K / ⌘K, ou bouton « Notions » de l'en-tête).
 //
 // - Cherche dans tous les encadrés « definition », « theoreme », « methode » et
-//   « piege » du site (data/notions.json, généré par hooks/notions.py et téléchargé
-//   au premier usage seulement).
+//   « piege » du site, et dans les sections (titres h2 / h3 des matières et leur
+//   texte) : data/notions.json, généré par hooks/notions.py, téléchargé une fois.
+// - L'aperçu d'une section est lu dans sa page (téléchargée à la demande, gardée en
+//   mémoire) : l'index ne contient que ses mots.
 // - L'encadré choisi s'affiche sur place, formules comprises : pas besoin de quitter
 //   la page. Entrée l'épingle en post-it (notes.js), Ctrl+Entrée ouvre sa page.
 // - Classement : titre > section > page / matière > contenu ; la matière de la page
@@ -17,6 +19,7 @@
     theoreme: { libelle: "Théorème", pluriel: "Théorèmes" },
     methode: { libelle: "Méthode", pluriel: "Méthodes" },
     piege: { libelle: "Piège", pluriel: "Pièges" },
+    section: { libelle: "Section", pluriel: "Sections" },
   };
   const CLE_RECENTES = "notions-recentes";
   const MAX_RESULTATS = 60;
@@ -55,7 +58,8 @@
       .then((r) => (r.ok ? r.json() : []))
       .then((liste) => {
         notions = liste.map((n) => {
-          const titre = texteDe(n.ti) || TYPES[n.t]?.libelle || "";
+          const titre = (texteDe(n.ti) || TYPES[n.t]?.libelle || "")
+            .replace(/\\[()[\]]/g, "").replace(/\\(d?frac|left|right|mathrm|text)\b/g, "").replace(/\s+/g, " ").trim();
           const code = (n.m.match(/\(([A-Z]{2}(\d)\d{2}[A-Z]?)\)\s*$/) || []);
           return {
             ...n,
@@ -67,7 +71,7 @@
             nt: normaliser(titre),
             ns: normaliser(n.s),
             np: normaliser(`${n.p} ${n.m} ${TYPES[n.t]?.libelle || ""}`),
-            nc: normaliser(texteDe(n.c)),
+            nc: n.t === "section" ? n.x : normaliser(texteDe(n.c)),
           };
         });
         return notions;
@@ -84,7 +88,7 @@
       if (n.nt.includes(mot)) total += debutMot.test(n.nt) ? 14 : 9;
       else if (n.ns.includes(mot)) total += debutMot.test(n.ns) ? 6 : 4;
       else if (n.np.includes(mot)) total += 3;
-      else if (n.nc.includes(mot)) total += debutMot.test(n.nc) ? 1.5 : 1;
+      else if (n.nc.includes(mot)) total += (debutMot.test(n.nc) ? 1.5 : 1) * (n.t === "section" ? 0.7 : 1);
       else return 0; // tous les mots doivent être trouvés
     }
     if (n.nt === mots.join(" ")) total += 10;
@@ -104,11 +108,13 @@
     const mots = normaliser(requete).split(" ").filter(Boolean);
 
     if (!mots.length) {
-      // Récentes, puis la page en cours, puis le reste de la matière
+      // Récentes, puis la page en cours, puis le reste de la matière (les sections,
+      // déjà dans la table des matières, seulement avec le filtre « Sections »)
       const page = location.pathname;
+      const proposer = (n) => garder(n) && (n.t !== "section" || etat.filtre === "section");
       const recentes = lireRecentes().map((u) => notions.find((n) => n.u === u)).filter(Boolean).filter(garder);
-      const surLaPage = notions.filter((n) => n.u.split("#")[0] === page && garder(n) && !recentes.includes(n));
-      const deLaMatiere = ici ? notions.filter((n) => n.racine === ici && garder(n)
+      const surLaPage = notions.filter((n) => n.u.split("#")[0] === page && proposer(n) && !recentes.includes(n));
+      const deLaMatiere = ici ? notions.filter((n) => n.racine === ici && proposer(n)
         && !recentes.includes(n) && !surLaPage.includes(n)) : [];
       const liste = [...recentes.map((n) => ({ n, groupe: "Consultées récemment" })),
         ...surLaPage.map((n) => ({ n, groupe: "Sur cette page" })),
@@ -131,6 +137,55 @@
     }
     trouves.sort((a, b) => b.s - a.s);
     return trouves.slice(0, MAX_RESULTATS).map(({ n }) => ({ n, groupe: "" }));
+  }
+
+  // ---------- Aperçu d'une section : lu dans sa page ----------
+  const pages = new Map(); // chemin → Promise<Document | null>
+  function documentDe(chemin) {
+    if (!pages.has(chemin)) {
+      pages.set(chemin, fetch(chemin)
+        .then((r) => (r.ok ? r.text() : Promise.reject()))
+        .then((t) => new DOMParser().parseFromString(t, "text/html"))
+        .catch(() => { pages.delete(chemin); return null; }));
+      if (pages.size > 15) pages.delete(pages.keys().next().value);
+    }
+    return pages.get(chemin);
+  }
+
+  const TAILLE_APERCU = 7000;
+  const sections = new Map(); // u → Promise<{ html, suite } | null>
+  function extraireSection(n) {
+    if (!sections.has(n.u)) {
+      sections.set(n.u, (async () => {
+        const [chemin, ancre] = n.u.split("#");
+        const doc = await documentDe(chemin);
+        const titre = doc?.getElementById(decodeURIComponent(ancre || ""));
+        if (!titre) return null;
+        const bloc = document.createElement("div");
+        let taille = 0, suite = false;
+        for (let el = titre.nextElementSibling; el; el = el.nextElementSibling) {
+          if (/^H[1-3]$/.test(el.tagName)) break;
+          if (taille > TAILLE_APERCU) { suite = true; break; }
+          taille += el.outerHTML.length;
+          bloc.append(document.importNode(el, true));
+        }
+        // Adresses relatives à la page d'origine ; ids renommés (onglets…) pour ne
+        // pas se mélanger avec ceux de la page affichée
+        const origine = new URL(chemin, location.href);
+        bloc.querySelectorAll("[src], [href]").forEach((el) => {
+          for (const attr of ["src", "href"]) {
+            const v = el.getAttribute(attr);
+            if (v != null) el.setAttribute(attr, new URL(v, origine).href);
+          }
+        });
+        bloc.querySelectorAll(".headerlink").forEach((a) => a.remove());
+        bloc.querySelectorAll("[id]").forEach((el) => { el.id = `apercu-${el.id}`; });
+        bloc.querySelectorAll("label[for]").forEach((el) => { el.htmlFor = `apercu-${el.htmlFor}`; });
+        bloc.querySelectorAll("img[loading]").forEach((img) => img.removeAttribute("loading"));
+        return { html: bloc.innerHTML, suite };
+      })().catch(() => null));
+    }
+    return sections.get(n.u).then((r) => { if (!r) sections.delete(n.u); return r; });
   }
 
   // ---------- Récentes ----------
@@ -278,18 +333,30 @@
     if (!n) { apercu.replaceChildren(); apercu.classList.add("est-vide"); return; }
     apercu.classList.remove("est-vide");
     const epinglee = window.notes?.estEpinglee(idNote(n));
+    const contenu = n.t === "section"
+      ? `<div class="md-typeset notions__section"><h3 class="notions__section-titre"></h3>
+           <div class="notions__section-corps"><p class="notions__attente">Chargement de la section…</p></div></div>`
+      : `<div class="md-typeset notions__encadre">
+           <div class="admonition ${n.t}"><p class="admonition-title"></p>${n.c}</div></div>`;
     apercu.innerHTML = `
       <p class="notions__chemin"></p>
-      <div class="md-typeset notions__encadre">
-        <div class="admonition ${n.t}"><p class="admonition-title"></p>${n.c}</div>
-      </div>
+      ${contenu}
       <div class="notions__actions">
         <button type="button" class="notions__action notions__action--epingler${epinglee ? " est-epingle" : ""}">
           ${ICONE_PUNAISE}<span>${epinglee ? "Retirer le post-it" : "Épingler en post-it"}</span></button>
         <a class="notions__action notions__action--ouvrir" href="${n.u}">${ICONE_OUVRIR}<span>Ouvrir la page</span></a>
       </div>`;
     apercu.querySelector(".notions__chemin").textContent = [n.m, n.p, n.s].filter(Boolean).join(" › ");
-    apercu.querySelector(".admonition-title").innerHTML = n.ti || TYPES[n.t]?.libelle || "";
+    apercu.querySelector(".admonition-title, .notions__section-titre").innerHTML = n.ti || TYPES[n.t]?.libelle || "";
+    if (n.t === "section") {
+      extraireSection(n).then((r) => {
+        if (etat.resultats[etat.choisi]?.n !== n || !dialogue.open) return; // autre choix entre-temps
+        const corps = apercu.querySelector(".notions__section-corps");
+        if (!r) { corps.innerHTML = '<p class="notions__attente">Aperçu indisponible : ouvre la page.</p>'; return; }
+        corps.innerHTML = r.html + (r.suite ? '<p class="notions__suite">… la suite est sur la page.</p>' : "");
+        window.rendreFormules?.(corps);
+      });
+    }
     apercu.querySelector(".notions__action--epingler").addEventListener("click", epinglerChoisi);
     apercu.querySelector(".notions__action--ouvrir").addEventListener("click", (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
@@ -301,15 +368,23 @@
     minuteurRecente = setTimeout(() => ajouterRecente(n.u), 1500);
   }
 
-  function epinglerChoisi() {
+  async function epinglerChoisi() {
     const n = etat.resultats[etat.choisi]?.n;
     if (!n || !window.notes) return;
     ajouterRecente(n.u);
     const id = idNote(n);
     if (window.notes.estEpinglee(id)) { window.notes.retirer(id); montrerApercu(n); return; }
+    let html = n.c;
+    if (n.t === "section") {
+      const r = await extraireSection(n);
+      if (!r) { ouvrirChoisi(); return; } // page injoignable : on y va
+      html = r.html + (r.suite ? `<p class="notions__suite"><a href="${n.u}">… la suite est sur la page.</a></p>` : "");
+    }
     window.notes.epingler({
       id, type: "notion", genre: n.t, url: n.u,
-      titre: `${TYPES[n.t]?.libelle || ""} · ${n.titre}`, titreHtml: n.ti || n.titre, html: n.c,
+      titre: n.t === "section" ? n.titre : `${TYPES[n.t]?.libelle || ""} · ${n.titre}`,
+      titreHtml: n.ti || n.titre, html,
+      titreBarreHtml: n.t === "section" ? (n.ti || n.titre) : `${TYPES[n.t]?.libelle || ""} · ${n.ti || n.titre}`,
     });
     fermer();
   }

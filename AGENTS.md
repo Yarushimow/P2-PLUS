@@ -50,8 +50,9 @@ Les fichiers suivants sont **générés automatiquement à chaque `mkdocs build`
 
 **Ne jamais créer ni modifier ces fichiers à la main** : il n'y a rien à mettre à jour séparément quand tu ajoutes ou modifies une page.
 
-De même, `/data/notions.json` (index des encadrés `definition`, `theoreme`, `methode`, `piege` pour la
-recherche Ctrl+K) est généré à chaque build par `hooks/notions.py` : un nouvel encadré y apparaît tout seul.
+De même, `/data/notions.json` (index des encadrés `definition`, `theoreme`, `methode`, `piege` et des
+sections h2/h3 des matières, pour la recherche Ctrl+K) est généré à chaque build par `hooks/notions.py` :
+un nouvel encadré ou une nouvelle section y apparaît tout seul.
 
 ## Agenda
 

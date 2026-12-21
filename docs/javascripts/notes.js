@@ -201,7 +201,13 @@
     const titre = document.createElement("a");
     titre.className = "note__titre";
     titre.href = note.url;
-    titre.textContent = note.titre;
+    if (note.titreBarreHtml) {
+      // Notion épinglée depuis Ctrl+K : titre avec ses formules
+      titre.innerHTML = note.titreBarreHtml;
+      requestAnimationFrame(() => window.rendreFormules?.(titre));
+    } else {
+      titre.textContent = note.titre;
+    }
     titre.title = `Ouvrir « ${note.titre} »`;
     const plein = document.createElement("button");
     plein.type = "button";
@@ -231,8 +237,10 @@
       // Encadré venu de la recherche Ctrl+K (notions.js)
       const bloc = document.createElement("div");
       bloc.className = "md-typeset note__notion";
-      bloc.innerHTML = `<div class="admonition ${note.genre}"><p class="admonition-title"></p>${note.html}</div>`;
-      bloc.querySelector(".admonition-title").innerHTML = note.titreHtml || note.titre;
+      bloc.innerHTML = note.genre === "section"
+        ? `<h3 class="note__section-titre"></h3>${note.html}`
+        : `<div class="admonition ${note.genre}"><p class="admonition-title"></p>${note.html}</div>`;
+      bloc.querySelector(".admonition-title, .note__section-titre").innerHTML = note.titreHtml || note.titre;
       corps.append(bloc);
       requestAnimationFrame(() => window.rendreFormules?.(bloc));
     } else {

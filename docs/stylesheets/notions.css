@@ -220,3 +220,12 @@
   0%, 40% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--md-accent-fg-color) 45%, transparent); }
   100% { box-shadow: 0 0 0 4px transparent; }
 }
+
+/* ---------- Sections (titres h2 / h3 des pages) ---------- */
+.notions__type[data-type="section"] { --notions-type: #0e7490; }
+[data-md-color-scheme="slate"] .notions__type[data-type="section"] { --notions-type: #22d3ee; }
+.notions__section { font-size: 0.72rem; }
+.md-typeset .notions__section-titre { margin: 0 0 0.6rem; font-size: 0.85rem; }
+.notions__section-corps > :first-child { margin-top: 0; }
+.notions__section-corps img { max-width: 100%; height: auto; }
+.notions__attente, .md-typeset .notions__suite { color: var(--md-default-fg-color--light); font-style: italic; }
