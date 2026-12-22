@@ -18,6 +18,8 @@ une réponse **uniquement à partir d'eux**. S'il ne trouve rien, il le dit.
   <div id="assistant-resultat"></div>
 </div>
 
-!!! info "Pour l'instant, en local"
-    L'assistant tourne sur ton PC : lance l'API (`uvicorn api:app --reload --app-dir src`
-    dans le projet IA-Assistant-Revision) avant de poser une question.
+!!! info "Comment ça marche ?"
+    L'assistant tourne sur [Hugging Face](https://huggingface.co/spaces/Yarushimow/assistant-revision) :
+    recherche sémantique dans mes fiches (e5), puis rédaction par Gemini. Il s'endort quand
+    personne ne l'utilise : la première question peut prendre une minute.
+    Code source : [IA-Assistant-Revision](https://github.com/Yarushimow/IA-Assistant-Revision).
